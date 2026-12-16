@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fr">
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template id="s8-template">
+      <style>
+@font-face { font-family: "Barlow Condensed"; font-weight: 800; font-style: normal; font-display: block; src: url("assets/fonts/barlow-condensed-latin-800-normal.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 800; font-style: italic; font-display: block; src: url("assets/fonts/barlow-condensed-latin-800-italic.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 900; font-style: normal; font-display: block; src: url("assets/fonts/barlow-condensed-latin-900-normal.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 900; font-style: italic; font-display: block; src: url("assets/fonts/barlow-condensed-latin-900-italic.woff2") format("woff2"); }
+@font-face { font-family: "DM Sans"; font-weight: 500; font-style: normal; font-display: block; src: url("assets/fonts/dm-sans-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "DM Sans"; font-weight: 700; font-style: normal; font-display: block; src: url("assets/fonts/dm-sans-latin-700-normal.woff2") format("woff2"); }
+
+.fr { position: absolute; inset: 0; overflow: hidden; color: #F4F1EC; font-family: "Barlow Condensed", sans-serif; font-kerning: normal; }
+.fr * { margin: 0; padding: 0; box-sizing: border-box; }
+.fr .a { position: absolute; }
+.fr .m { position: absolute; overflow: hidden; }
+.fr .kick { font-family: "DM Sans", sans-serif; font-weight: 500; font-size: 34px; letter-spacing: .16em; text-transform: uppercase; color: #B8A07E; white-space: nowrap; line-height: 1; }
+.fr .t9 { font-weight: 900; text-transform: uppercase; line-height: .88; letter-spacing: -.005em; white-space: nowrap; }
+.fr .t8 { font-weight: 800; text-transform: uppercase; line-height: 1; white-space: nowrap; }
+.fr .it { font-style: italic; }
+.fr .or { color: #B8A07E; }
+.fr .corps { font-family: "DM Sans", sans-serif; font-weight: 500; line-height: 1.3; color: #F4F1EC; letter-spacing: -.01em; }
+.fr .num { font-variant-numeric: tabular-nums; }
+.fr .mention { background: #222222; color: #F4F1EC; font-family: "DM Sans", sans-serif; font-weight: 500; letter-spacing: -.01em; line-height: 1.18; }
+.fr .filet { background: #B8A07E; }
+.fr .ql { display: inline-block; position: relative; }
+.fr .ql .barre { position: absolute; left: -12px; right: -12px; top: 40%; height: 16px; background: #B8A07E; transform-origin: left center; }
+.fr .rep { background: #0D0D0D; }
+.fr .photo { overflow: hidden; background: #222222; }
+.fr .photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.fr .vign { background: #222222; overflow: hidden; border: 3px solid rgba(244,241,236,.18); }
+.fr .vign .lib { position: absolute; left: 0; right: 0; bottom: 0; height: 52px; background: #0D0D0D; font-weight: 800; font-size: 32px; text-transform: uppercase; letter-spacing: .03em; line-height: 52px; text-align: center; white-space: nowrap; }
+.fr .plus { position: relative; flex: none; }
+.fr .plus i { position: absolute; background: #B8A07E; }
+
+
+.fond { position: absolute; inset: 0; background: #0D0D0D; overflow: hidden; }
+.fond .b { position: absolute; top: 0; height: 100%; background: rgba(244,241,236,.022); }
+.fond::after { content: ""; position: absolute; inset: 0; opacity: .7; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='256' height='256'><filter id='n' color-interpolation-filters='sRGB'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+
+        #s8-root { position: absolute; inset: 0; }
+      </style>
+      <div id="s8-root" data-composition-id="s8" data-width="1080" data-height="1920" data-duration="2.5">
+        <div id="s8-scene" class="fr clip" data-start="0" data-duration="2.5" data-track-index="0" style="width:1080px;height:1920px">
+<div class="fond"><div id="s8-b1" class="b" style="left:-806px;width:1186px;clip-path:polygon(806px 0,100% 0,calc(100% - 806px) 100%,0 100%)"></div><div id="s8-b2" class="b" style="left:820px;width:1226px;clip-path:polygon(806px 0,100% 0,calc(100% - 806px) 100%,0 100%)"></div></div>
+<div id="s8-c" class="a" style="inset:0">
+
+<div id="s8-logo" class="a" style="left:390px;top:290px;width:300px"><img src="assets/img/logo-complet.png" alt="LA SALLE" style="display:block;width:300px"></div>
+<div class="m" style="left:40px;top:470px;width:1000px;padding:30px 0" data-layout-allow-overflow><div id="s8-l1"><div class="t9" style="font-size:176px;text-align:center">On vous</div></div></div>
+<div class="m" style="left:40px;top:625px;width:1000px;padding:30px 0" data-layout-allow-overflow><div id="s8-l2"><div class="t9 or" style="font-size:176px;text-align:center">attend.</div></div></div>
+<div class="m" style="left:40px;top:820px;width:1000px;padding:20px 0" data-layout-allow-overflow><div id="s8-l3"><p class="corps" style="font-size:40px;text-align:center">Votre séance d’essai est offerte, à l’accueil.</p></div></div>
+<div class="m" style="left:40px;top:898px;width:1000px;padding:20px 0" data-layout-allow-overflow data-layout-allow-occlusion><div id="s8-l4"><div class="kick" style="text-align:center">Urban Valley · 7j/7 · 6h–23h</div></div></div>
+<p id="s8-mention" class="a mention" style="left:108px;top:1010px;width:864px;padding:20px 30px;font-size:40px;text-align:center">Option Premium en plus de l’abonnement LA&nbsp;SALLE, sans engagement sur l’option. Offre de janvier, conditions à l’accueil.</p>
+
+</div>
+        </div>
+      </div>
+      <script>
+        const tl = gsap.timeline({ paused: true });
+        tl.from("#s8-logo", { clipPath: "inset(0% 0% 100% 0%)", y: -30, duration: 0.45, ease: "power3.out" }, 0.0);
+        tl.fromTo("#s8-l1", { yPercent: 100, y: 60 }, { yPercent: 0, y: 0, duration: 0.45, ease: "power3.out" }, 0.150);
+        tl.fromTo("#s8-l2", { yPercent: 100, y: 60 }, { yPercent: 0, y: 0, duration: 0.45, ease: "power3.out" }, 0.400);
+        tl.fromTo("#s8-l3", { yPercent: 100, y: 40 }, { yPercent: 0, y: 0, duration: 0.45, ease: "power3.out" }, 0.700);
+        tl.fromTo("#s8-l4", { yPercent: 100, y: 40 }, { yPercent: 0, y: 0, duration: 0.45, ease: "power3.out" }, 0.850);
+        tl.from("#s8-mention", { clipPath: "inset(100% 0% 0% 0%)", duration: 0.5, ease: "power2.out" }, 0.55);
+
+        window.__timelines["s8"] = tl;
+      </script>
+    </template>
+  </body>
+</html>

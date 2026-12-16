@@ -27,3 +27,7 @@ lasalle-visbody/_communs/*.wav
 # Carte cadeau LA SALLE : assets recopiés par tools/build.py ; musique et bruitages régénérés à l'identique par tools/musique.py (graine fixe)
 lasalle-carte-cadeau/*/assets/
 lasalle-carte-cadeau/_communs/*.wav
+# Janvier « Plus d'excuses » et « Option Premium » : assets recopiés par tools/build.py ; photos pro, visuels fabricant et rendu 3D
+# préparés hors dépôt par tools/photos.py (~/janvier-sources) ; musique et bruitages régénérés à l'identique par tools/musique.py
+lasalle-janvier-premium/*/assets/
+lasalle-janvier-premium/_communs/

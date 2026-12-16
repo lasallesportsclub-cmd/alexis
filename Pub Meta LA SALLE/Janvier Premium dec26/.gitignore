@@ -1,0 +1,4 @@
+# Vidéos livrées : fichiers lourds, envoyés dans la conversation et déposés sur le Drive du club
+videos/*.mp4
+# Planches et images 0 : elles montrent les photos pro de la salle et les visuels fabricant, gardés hors du dépôt public
+controles/*.jpg
