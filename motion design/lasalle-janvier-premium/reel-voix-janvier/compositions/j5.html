@@ -57,7 +57,7 @@
       <div id="j5-root" data-composition-id="j5" data-width="1080" data-height="1920" data-duration="3.5334">
         <div id="j5-scene" class="fr clip" data-start="0" data-duration="3.5334" data-track-index="0" style="width:1080px;height:1920px">
 <div id="j5-c0" class="a" style="inset:0">
-<div class="a st" style="left:80px;top:290px;width:920px"><span id="j5-w0" class="w">Et</span> <span id="j5-w1" class="w">pour</span> <span id="j5-w2" class="w">enfin</span> <span id="j5-w3" class="w">voir</span> <span id="j5-w4" class="w">vos</span> <span id="j5-w5" class="w">progrès</span> <span id="j5-w6" class="w">:</span> <span id="j5-w7" class="w">votre</span> <span id="j5-w8" class="w">corps,</span> <span id="j5-w9" class="w">analysé</span> <span id="j5-w10" class="w">en</span> <span id="j5-w11" class="w g">3D.</span></div>
+<div class="a st" style="left:80px;top:290px;width:920px;font-size:64px"><span id="j5-w0" class="w">Et</span> <span id="j5-w1" class="w">pour</span> <span id="j5-w2" class="w">enfin</span> <span id="j5-w3" class="w">voir</span> <span id="j5-w4" class="w">vos</span> <span id="j5-w5" class="w">progrès :</span> <span id="j5-w6" class="w">votre</span> <span id="j5-w7" class="w">corps,</span> <span id="j5-w8" class="w">analysé</span> <span id="j5-w9" class="w">en</span> <span id="j5-w10" class="w g">3D.</span></div>
 
 <div id="j5-m" class="a" style="left:20px;top:600px;width:500px"><img src="assets/img/m60.png" alt="" style="display:block;width:500px"></div>
 <div id="j5-c" class="carte" style="left:450px;top:720px;width:580px;padding:46px 48px 48px">
@@ -72,18 +72,17 @@
       <script>
         const tl = gsap.timeline({ paused: true });
         tl.to("#j5-w0", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 0.117);
-        tl.to("#j5-w1", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 0.223);
-        tl.to("#j5-w2", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 0.436);
-        tl.to("#j5-w3", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 0.702);
-        tl.to("#j5-w4", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 0.915);
-        tl.to("#j5-w5", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 1.075);
-        tl.to("#j5-w6", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 1.447);
-        tl.to("#j5-w7", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 1.713);
-        tl.to("#j5-w8", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 1.979);
-        tl.to("#j5-w9", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 2.405);
-        tl.to("#j5-w10", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 2.777);
-        tl.to("#j5-w11", { color: "#B8A07E", duration: 0.08, ease: "none" }, 2.883);
-        tl.fromTo("#j5-w11", { scale: 1.16 }, { scale: 1, duration: 0.4, ease: "back.out(2)", transformOrigin: "50% 70%", immediateRender: false }, 2.883);
+        tl.to("#j5-w1", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 0.227);
+        tl.to("#j5-w2", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 0.448);
+        tl.to("#j5-w3", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 0.723);
+        tl.to("#j5-w4", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 0.944);
+        tl.to("#j5-w5", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 1.109);
+        tl.to("#j5-w6", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 1.661);
+        tl.to("#j5-w7", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 1.936);
+        tl.to("#j5-w8", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 2.377);
+        tl.to("#j5-w9", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 2.763);
+        tl.to("#j5-w10", { color: "#B8A07E", duration: 0.08, ease: "none" }, 2.874);
+        tl.fromTo("#j5-w10", { scale: 1.16 }, { scale: 1, duration: 0.4, ease: "back.out(2)", transformOrigin: "50% 70%", immediateRender: false }, 2.874);
         tl.fromTo("#j5-m", { x: -80, opacity: 0, scale: 1, y: 0 }, { scale: 1, y: 0, x: 0, opacity: 1, rotation: 0, duration: 0.5, ease: "back.out(1.7)" }, 0.000);
         tl.fromTo("#j5-c", { scale: 0.8, y: 90, opacity: 0 }, { scale: 1, y: 0, x: 0, opacity: 1, rotation: 0, duration: 0.5, ease: "back.out(1.7)" }, 0.200);
         tl.to("#j5-m", { y: -16, duration: 3.033, ease: "sine.inOut" }, 0.500);

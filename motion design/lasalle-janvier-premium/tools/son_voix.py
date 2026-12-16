@@ -131,7 +131,8 @@ def mixer(cle, mt, voix, avec_musique=True):
         if i:
             m.poser(fx, s["debut"] - 0.1, m.souffle(0.16, 0.08), 0.12)
         m.poser(fx, s["debut"] + 0.02, pop(760 + 60 * (i % 4)), 0.22, 0.2 * (-1) ** i)
-        for k, dt in enumerate(bv.CARTES_SUP.get(s["id"], [])):
+        r = mt["repliques"][i]
+        for k, dt in enumerate(bv.instants_sup(s["id"], r["debut"] - s["debut"], r["duree"])):
             m.poser(fx, s["debut"] + dt, pop(1050 + 90 * k), 0.18, -0.2 * (-1) ** k)
     m.poser(fx, 0.0, m.impact(0.6), 0.3)
     dern = mt["scenes"][-1]["debut"]

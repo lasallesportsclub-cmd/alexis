@@ -51,6 +51,14 @@ widgets (verre sombre, accents or), chiffres qui défilent, question finale pour
     on peut descendre vers 20 s.
 15. ⚠ **Halos lumineux du fond** : légers dégradés, demandés par ce format alors que la charte n'en prévoit pas.
 
+16. ⚠ **Boissons de la fontaine** (demande du 16/12/2026, 22 h 25) : la vidéo Premium avec voix cite désormais les
+    boissons (collagène, L-carnitine, multivitamines) au lieu des saveurs. Elle ne donne que leur nom, sans aucun effet
+    ni promesse. Attention : dire à quoi elles servent (récupération, énergie, peau, perte de poids…) serait une
+    allégation santé, encadrée par le règlement européen 1924/2006 ; pour le collagène et la L-carnitine, aucune
+    allégation n'est autorisée. Ce choix s'écarte de la règle du skill de pub (« rien sur le collagène ni la
+    L-carnitine ») : à confirmer, et à reporter dans le skill si c'est la nouvelle règle. La version texte (sans voix)
+    parle toujours des saveurs.
+
 ## Premier essai de voix off (demande du 16/12/2026, 20 h 57)
 
 Essais livrés avec la voix française gratuite de Kokoro (ff_siwis, voix féminine, licence Apache-2.0 : usage commercial

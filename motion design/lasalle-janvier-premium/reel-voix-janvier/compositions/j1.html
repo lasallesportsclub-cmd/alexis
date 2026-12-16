@@ -57,7 +57,7 @@
       <div id="j1-root" data-composition-id="j1" data-width="1080" data-height="1920" data-duration="2.3">
         <div id="j1-scene" class="fr clip" data-start="0" data-duration="2.3" data-track-index="0" style="width:1080px;height:1920px">
 <div id="j1-c0" class="a" style="inset:0">
-<div class="a st" style="left:80px;top:290px;width:920px"><span id="j1-w0" class="w">Vous</span> <span id="j1-w1" class="w">aviez</span> <span id="j1-w2" class="w">dit</span> <span id="j1-w3" class="w">:</span> <span id="j1-w4" class="w">«</span> <span id="j1-w5" class="w">En</span> <span id="j1-w6" class="w g">janvier,</span> <span id="j1-w7" class="w">je</span> <span id="j1-w8" class="w">m’y</span> <span id="j1-w9" class="w">remets</span> <span id="j1-w10" class="w">»</span> <span id="j1-w11" class="w">?</span></div>
+<div class="a st" style="left:80px;top:290px;width:920px;font-size:64px"><span id="j1-w0" class="w">Vous</span> <span id="j1-w1" class="w">aviez</span> <span id="j1-w2" class="w">dit :</span> <span id="j1-w3" class="w">« En</span> <span id="j1-w4" class="w g">janvier,</span> <span id="j1-w5" class="w">je</span> <span id="j1-w6" class="w">m’y</span> <span id="j1-w7" class="w">remets » ?</span></div>
 
 <div id="j1-ph" class="a photo-r" style="left:450px;top:800px;width:580px;height:800px;transform:rotate(4deg)"><img src="assets/img/photo-halteres.jpg" alt=""></div>
 <div id="j1-cal" class="carte"  style="left:70px;top:640px;width:620px;padding:48px 52px 50px">
@@ -72,18 +72,14 @@
       <script>
         const tl = gsap.timeline({ paused: true });
         tl.to("#j1-w0", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 0.150);
-        tl.to("#j1-w1", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 0.296);
-        tl.to("#j1-w2", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 0.479);
-        tl.to("#j1-w3", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 0.589);
-        tl.to("#j1-w4", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 0.772);
-        tl.to("#j1-w5", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 0.845);
-        tl.to("#j1-w6", { color: "#B8A07E", duration: 0.08, ease: "none" }, 0.918);
-        tl.fromTo("#j1-w6", { scale: 1.16 }, { scale: 1, duration: 0.4, ease: "back.out(2)", transformOrigin: "50% 70%", immediateRender: false }, 0.918);
-        tl.to("#j1-w7", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 1.284);
-        tl.to("#j1-w8", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 1.357);
-        tl.to("#j1-w9", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 1.430);
-        tl.to("#j1-w10", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 1.650);
-        tl.to("#j1-w11", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 1.833);
+        tl.to("#j1-w1", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 0.337);
+        tl.to("#j1-w2", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 0.570);
+        tl.to("#j1-w3", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 0.850);
+        tl.to("#j1-w4", { color: "#B8A07E", duration: 0.08, ease: "none" }, 0.943);
+        tl.fromTo("#j1-w4", { scale: 1.16 }, { scale: 1, duration: 0.4, ease: "back.out(2)", transformOrigin: "50% 70%", immediateRender: false }, 0.943);
+        tl.to("#j1-w5", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 1.409);
+        tl.to("#j1-w6", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 1.503);
+        tl.to("#j1-w7", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 1.596);
         tl.to("#j1-cal", { y: -12, duration: 1.800, ease: "sine.inOut" }, 0.500);
         tl.fromTo("#j1-ph", { rotation: 4 }, { rotation: 2, duration: 2.300, ease: "none" }, 0);
         tl.to("#j1-coche", { borderColor: "#B8A07E", duration: 0.15, repeat: 3, yoyo: true }, 1.164);

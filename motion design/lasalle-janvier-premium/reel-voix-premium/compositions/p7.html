@@ -54,10 +54,10 @@
 
         #p7-root { position: absolute; inset: 0; }
       </style>
-      <div id="p7-root" data-composition-id="p7" data-width="1080" data-height="1920" data-duration="3.0667">
-        <div id="p7-scene" class="fr clip" data-start="0" data-duration="3.0667" data-track-index="0" style="width:1080px;height:1920px">
+      <div id="p7-root" data-composition-id="p7" data-width="1080" data-height="1920" data-duration="3.1">
+        <div id="p7-scene" class="fr clip" data-start="0" data-duration="3.1" data-track-index="0" style="width:1080px;height:1920px">
 <div id="p7-c0" class="a" style="inset:0">
-<div class="a st" style="left:80px;top:290px;width:920px"><span id="p7-w0" class="w">Et</span> <span id="p7-w1" class="w">en</span> <span id="p7-w2" class="w">janvier,</span> <span id="p7-w3" class="w">les</span> <span id="p7-w4" class="w">4</span> <span id="p7-w5" class="w">premières</span> <span id="p7-w6" class="w">semaines</span> <span id="p7-w7" class="w">sont</span> <span id="p7-w8" class="w g">offertes.</span></div>
+<div class="a st" style="left:80px;top:290px;width:920px;font-size:64px"><span id="p7-w0" class="w">Et</span> <span id="p7-w1" class="w">en</span> <span id="p7-w2" class="w">janvier,</span> <span id="p7-w3" class="w">les</span> <span id="p7-w4" class="w">4</span> <span id="p7-w5" class="w">premières</span> <span id="p7-w6" class="w">semaines</span> <span id="p7-w7" class="w">sont</span> <span id="p7-w8" class="w g">offertes.</span></div>
 <div id="p7-bd" class="a bande" style="left:0;top:1190px;width:1080px;height:730px"><img id="p7-bdi" src="assets/img/photo-rack.jpg" alt="" style="object-position:50% 30%"></div>
 <div id="p7-offre" class="carte or" style="left:70px;top:610px;width:940px;padding:52px 60px 50px">
   <div style="display:flex;align-items:center;gap:20px"><span class="puce or" style="font-size:34px">Janvier</span><div class="plus" style="width:44px;height:44px"><i style="left:0;top:17px;width:44px;height:10px"></i><i style="left:0;top:0;width:44px;height:44px;clip-path:polygon(26.2px 0,36.2px 0,17.8px 44px,7.8px 44px)"></i></div><span class="etiq" style="font-size:30px">Option Premium</span></div>
@@ -70,22 +70,22 @@
       </div>
       <script>
         const tl = gsap.timeline({ paused: true });
-        tl.to("#p7-w0", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 0.110);
-        tl.to("#p7-w1", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 0.213);
-        tl.to("#p7-w2", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 0.316);
-        tl.to("#p7-w3", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 0.830);
-        tl.to("#p7-w4", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 0.984);
-        tl.to("#p7-w5", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 1.087);
-        tl.to("#p7-w6", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 1.550);
-        tl.to("#p7-w7", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 1.961);
-        tl.to("#p7-w8", { color: "#B8A07E", duration: 0.08, ease: "none" }, 2.166);
-        tl.fromTo("#p7-w8", { scale: 1.16 }, { scale: 1, duration: 0.4, ease: "back.out(2)", transformOrigin: "50% 70%", immediateRender: false }, 2.166);
-        tl.fromTo("#p7-bdi", { scale: 1.0 }, { scale: 1.08, duration: 3.067, ease: "none", transformOrigin: "50% 40%" }, 0);
+        tl.to("#p7-w0", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 0.120);
+        tl.to("#p7-w1", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 0.223);
+        tl.to("#p7-w2", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 0.326);
+        tl.to("#p7-w3", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 0.840);
+        tl.to("#p7-w4", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 0.994);
+        tl.to("#p7-w5", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 1.097);
+        tl.to("#p7-w6", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 1.560);
+        tl.to("#p7-w7", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 1.971);
+        tl.to("#p7-w8", { color: "#B8A07E", duration: 0.08, ease: "none" }, 2.176);
+        tl.fromTo("#p7-w8", { scale: 1.16 }, { scale: 1, duration: 0.4, ease: "back.out(2)", transformOrigin: "50% 70%", immediateRender: false }, 2.176);
+        tl.fromTo("#p7-bdi", { scale: 1.0 }, { scale: 1.08, duration: 3.100, ease: "none", transformOrigin: "50% 40%" }, 0);
         tl.fromTo("#p7-bd", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power1.out" }, 0);
         tl.fromTo("#p7-offre", { scale: 0.8, y: 90, opacity: 0 }, { scale: 1, y: 0, x: 0, opacity: 1, rotation: 0, duration: 0.5, ease: "back.out(1.7)" }, 0.000);
-        tl.to("#p7-offre", { y: -10, duration: 2.567, ease: "sine.inOut" }, 0.500);
-        tl.to("#p7-off", { color: "#B8A07E", duration: 0.12 }, 2.504);
-        tl.fromTo("#p7-off", { scale: 1.25 }, { scale: 1, duration: 0.45, ease: "power4.out", transformOrigin: "left center", immediateRender: false }, 2.504);
+        tl.to("#p7-offre", { y: -10, duration: 2.600, ease: "sine.inOut" }, 0.500);
+        tl.to("#p7-off", { color: "#B8A07E", duration: 0.12 }, 2.514);
+        tl.fromTo("#p7-off", { scale: 1.25 }, { scale: 1, duration: 0.45, ease: "power4.out", transformOrigin: "left center", immediateRender: false }, 2.514);
 
         window.__timelines["p7"] = tl;
       </script>

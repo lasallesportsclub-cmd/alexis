@@ -5,7 +5,7 @@ pour la version sans musique), H.264 High CRF 16, BT.709, faststart ; contrôles
 vraie, check HyperFrames, aperçu = rendu (SSIM, hors scène vidéo de posing), textes des sous-titres, mots interdits,
 tutoiement ; planche à 2 i/s avec les zones Reels et image 0.
 
-Usage : python3 tools/livrer_voix.py   (après son_voix.py, build_voix.py et, dans chaque projet,
+Usage : python3 tools/livrer_voix.py [janvier|premium]   (sans argument : les deux ; après son_voix.py, build_voix.py et, dans chaque projet,
         npx --yes hyperframes@0.8.181 render --fps 30 --quality delivery -o renders/reel.mp4)
 """
 import json
@@ -84,7 +84,13 @@ def main():
     os.makedirs(dvid, exist_ok=True)
     os.makedirs(dctl, exist_ok=True)
     lignes = []
-    for cle in bv.SCRIPTS:
+    choix = [c for c in sys.argv[1:] if c in bv.SCRIPTS] or list(bv.SCRIPTS)
+    qc = os.path.join(dctl, "QC_janvier_premium_voix.txt")
+    if len(choix) < len(bv.SCRIPTS) and os.path.exists(qc):     # on ne refait qu'une vidéo : on garde le rapport des autres
+        blocs = open(qc, encoding="utf-8").read().split("\n\n")
+        lignes += [x for bl in blocs for x in (bl.split("\n") + [""]) if bl.startswith("==")
+                   and not any(NOMS[c] in bl.split("\n")[0] for c in choix)]
+    for cle in choix:
         reel(cle, dvid, dctl, lignes)
     lignes.append("Voix provisoire (Kokoro ff_siwis). Reste à valider : la voix définitive, les points ⚠ de A_valider.md, "
                   "et l'écoute du mixage (contrôlé par mesures seulement).")

@@ -55,9 +55,9 @@ SCRIPTS = {
          "st": "Un café à emporter. Ou l’option Premium.", "or": ["Premium."], "carte": "duel"},
         {"id": "p3", "voix": "La salle de posing, pour vos photos et vos vidéos.",
          "st": "La salle de posing, pour vos photos et vos vidéos.", "or": ["posing,"], "carte": "posing"},
-        {"id": "p4", "voix": "La fontaine à boisson sportive : cinq saveurs, une boisson toutes les trente minutes.",
-         "st": "La fontaine à boisson sportive : 5 saveurs, une boisson toutes les 30 minutes.", "or": ["5", "saveurs,"],
-         "carte": "fontaine"},
+        {"id": "p4", "voix": "La fontaine à boisson sportive : collagène, elle-carnitine, multivitamines… Une boisson toutes les trente minutes.",
+         "st": "La fontaine à boisson sportive : collagène, L&#8209;carnitine, multivitamines… Une boisson toutes les 30 minutes.",
+         "or": ["collagène,", "L&#8209;carnitine,", "multivitamines…"], "carte": "fontaine"},
         {"id": "p5", "voix": "Et la balance trois D, pour suivre votre composition corporelle, scan après scan.",
          "st": "Et la balance 3D, pour suivre votre composition corporelle, scan après scan.", "or": ["3D,"],
          "carte": "balance"},
@@ -71,7 +71,17 @@ SCRIPTS = {
     ],
 }
 # instants (s après le début de la scène) des cartes secondaires, pour les bruitages de tools/son_voix.py
-CARTES_SUP = {"j2": [0.15], "j7": [0.35], "p2": [1.2], "p4": [0.6, 0.9, 1.2, 1.5, 1.8], "p6": [0.45]}
+CARTES_SUP = {"j2": [0.15], "j7": [0.35], "p2": [1.2], "p4": [1.9, 2.5, 3.1], "p6": [0.45]}
+
+
+def instants_sup(cid, t0, d):
+    """Instants (dans la scène) des cartes secondaires, pour les bruitages : les boissons de p4 suivent la voix."""
+    if cid == "p4":
+        st = next(x for x in SCRIPTS["premium"] if x["id"] == "p4")["st"]
+        return [mot_t(st, m, t0, d) for m in ("collagène,", "L&#8209;carnitine,", "multivitamines…", "Une")]
+    return CARTES_SUP.get(cid, [])
+
+
 QUALIF_OFFRE = b.QUALIF_OFFRE
 MENTION_J = b.MENTION_J
 MENTION_P = ("Option en plus de l’abonnement&nbsp;: 2&nbsp;€ TTC/sem., soit 8&nbsp;€ toutes les 4&nbsp;sem. "
@@ -134,8 +144,7 @@ def composition(cid, duree, corps, script, chrono=True):
 
 # ---------------------------------------------------------------- sous-titres qui s'allument mot à mot
 def sous_titres(cid, texte, ors, t0, d):
-    mots = texte.split(" ")
-    poids = [max(2, len(re.sub(r"[^\wÀ-ÿ€]", "", w))) + (3 if re.search(r"[,.?:;…»]$", w) else 0) for w in mots]
+    mots, poids = poids_mots(texte)
     total = sum(poids)
     html, js, cum = [], [], 0
     for i, w in enumerate(mots):
@@ -146,7 +155,25 @@ def sous_titres(cid, texte, ors, t0, d):
         js.append(f'        tl.to("#{cid}-w{i}", {{ color: "{"#B8A07E" if g else "#F4F1EC"}", duration: 0.08, ease: "none" }}, {t:.3f});\n')
         if g:   # les mots-clés frappent quand ils s'allument
             js.append(f'        tl.fromTo("#{cid}-w{i}", {{ scale: 1.16 }}, {{ scale: 1, duration: 0.4, ease: "back.out(2)", transformOrigin: "50% 70%", immediateRender: false }}, {t:.3f});\n')
-    return (f'<div class="a st" style="left:80px;top:290px;width:920px">{" ".join(html)}</div>', "".join(js))
+    taille = 64 if len(html_texte(texte)) <= 84 else 56      # longue réplique : sous-titre un peu plus petit, 4 lignes au plus
+    return (f'<div class="a st" style="left:80px;top:290px;width:920px;font-size:{taille}px">{" ".join(html)}</div>', "".join(js))
+
+
+def poids_mots(texte):
+    texte = texte.replace(" :", "\u00a0:").replace(" ?", "\u00a0?").replace("« ", "«\u00a0").replace(" »", "\u00a0»")
+    mots = texte.split(" ")
+    return mots, [max(2, len(re.sub(r"[^\wÀ-ÿ€]", "", html_texte(w)))) + (3 if re.search(r"[,.?:;…»]$", w) else 0) for w in mots]
+
+
+def html_texte(w):
+    return re.sub(r"&#?\w+;", "-", w)
+
+
+def mot_t(texte, mot, t0, d):
+    """Instant où le sous-titre allume « mot » (premier mot égal)."""
+    mots, poids = poids_mots(texte)
+    i = mots.index(mot)
+    return t0 + 0.92 * d * sum(poids[:i]) / sum(poids)
 
 
 def entree(sel, t, d=0.5, de="scale: 0.8, y: 90, opacity: 0", ease="back.out(1.7)"):
@@ -352,18 +379,27 @@ def visuel(carte, cid, D, t0, d, premiere):
         j = (entree(f"#{cid}-v", 0.0) + entree(f"#{cid}-c", 0.35, de="y: -30, opacity: 0, scale: 1"))
         return h, j
     if carte == "fontaine":
-        pos = [(60, 760), (780, 740), (40, 1010), (830, 990), (790, 1290)]
-        puces = "".join(f'<div id="{cid}-s{k}" class="a" style="left:{x}px;top:{y}px"><span class="puce" style="font-size:38px;padding:16px 32px;background:rgba(40,40,40,.9)">{s}</span></div>'
-                        for k, ((x, y), s) in enumerate(zip(pos, b.SAVEURS)))
+        # Demande du 16/12/2026 : nommer les boissons plutôt que les saveurs. Leur nom seulement, sans aucune
+        # allégation (ni effet, ni promesse) : voir A_valider.md.
+        st = next(x for x in SCRIPTS["premium"] if x["id"] == cid)["st"]
+        boissons = [("Collagène", "collagène,", 50, 760), ("L&#8209;carnitine", "L&#8209;carnitine,", 700, 740),
+                    ("Multivitamines", "multivitamines…", 470, 1120)]
+        puces = "".join(
+            f'<div id="{cid}-s{k}" class="a" style="left:{x}px;top:{y}px"><span class="puce" style="font-size:44px;padding:22px 38px;'
+            f'background:rgba(30,30,30,.92);border:3px solid #B8A07E"><span style="width:16px;height:16px;border-radius:50%;'
+            f'background:#B8A07E;display:inline-block"></span>{nom}</span></div>'
+            for k, (nom, _, x, y) in enumerate(boissons))
         h = f"""
-<div id="{cid}-t" class="a" style="left:0;width:1080px;top:600px;display:flex;justify-content:center"><span class="puce or" style="font-size:38px;padding:18px 36px">1 boisson toutes les 30 min</span></div>
-<div id="{cid}-f" class="a" style="left:110px;top:720px;width:860px"><img src="assets/img/fontaine.png" alt="" style="display:block;width:860px"></div>
+<div id="{cid}-t" class="a" style="left:0;width:1080px;top:1330px;display:flex;justify-content:center"><span class="puce or" style="font-size:40px;padding:20px 40px">1 boisson toutes les 30 min</span></div>
+{bande(cid, "halteres", 1440)}
+<div id="{cid}-f" class="a" style="left:150px;top:720px;width:780px"><img src="assets/img/fontaine.png" alt="" style="display:block;width:780px"></div>
 {puces}"""
-        j = e(f"#{cid}-f", de="y: 60, opacity: 0, scale: 0.9") + flotte(f"#{cid}-f", 0.5, D - 0.5, -14)
-        for k in range(5):
-            j += entree(f"#{cid}-s{k}", 0.6 + 0.3 * k, 0.4, "scale: 0, opacity: 0, y: 0", "back.out(2.4)")
-            j += flotte(f"#{cid}-s{k}", 1.0 + 0.3 * k, D - 1.0 - 0.3 * k, -10 if k % 2 else 10)
-        j += entree(f"#{cid}-t", t0 + 0.62 * d, 0.4, "y: -30, opacity: 0, scale: 1")
+        j = bande_js(cid, D) + e(f"#{cid}-f", de="y: 60, opacity: 0, scale: 0.9") + flotte(f"#{cid}-f", 0.5, D - 0.5, -14)
+        for k, (_, mot, _, _) in enumerate(boissons):
+            tk = mot_t(st, mot, t0, d) - 0.05
+            j += entree(f"#{cid}-s{k}", tk, 0.42, "scale: 0, opacity: 0, y: 0", "back.out(2.4)")
+            j += flotte(f"#{cid}-s{k}", tk + 0.42, max(0.3, D - tk - 0.42), -10 if k % 2 else 10)
+        j += entree(f"#{cid}-t", mot_t(st, "Une", t0, d) - 0.05, 0.4, "y: 30, opacity: 0, scale: 1")
         return h, j
     if carte == "balance":
         h = f"""
