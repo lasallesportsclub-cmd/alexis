@@ -39,8 +39,10 @@
 .fr .etiq { font-family: "DM Sans", sans-serif; font-weight: 500; font-size: 28px; letter-spacing: .14em; text-transform: uppercase; color: #B8A07E; white-space: nowrap; line-height: 1; }
 .fr .puce { display: inline-flex; align-items: center; gap: 12px; padding: 14px 28px; border-radius: 999px; background: rgba(244,241,236,.12); font-family: "DM Sans", sans-serif; font-weight: 700; font-size: 32px; color: #F4F1EC; white-space: nowrap; line-height: 1; }
 .fr .puce.or { background: #B8A07E; color: #0D0D0D; }
-.fr .st { font-family: "DM Sans", sans-serif; font-weight: 700; font-size: 60px; line-height: 1.14; letter-spacing: -.015em; }
-.fr .st .w { color: rgba(244,241,236,.45); }
+.fr .st { font-family: "DM Sans", sans-serif; font-weight: 700; font-size: 64px; line-height: 1.24; letter-spacing: -.015em; }
+.fr .st .w { display: inline-block; color: rgba(244,241,236,.42); }
+.fr .bande { overflow: hidden; -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 50%); mask-image: linear-gradient(180deg, transparent 0%, #000 50%); }
+.fr .bande img { display: block; width: 100%; height: 100%; object-fit: cover; opacity: .5; }
 .fr .st .w.g { color: rgba(184,160,126,.6); }
 .fr .coche { width: 46px; height: 46px; border-radius: 12px; border: 4px solid rgba(244,241,236,.5); flex: none; }
 .fr .ok { width: 64px; height: 64px; border-radius: 50%; background: #B8A07E; position: relative; flex: none; }
@@ -55,14 +57,14 @@
       <div id="j5-root" data-composition-id="j5" data-width="1080" data-height="1920" data-duration="3.5334">
         <div id="j5-scene" class="fr clip" data-start="0" data-duration="3.5334" data-track-index="0" style="width:1080px;height:1920px">
 <div id="j5-c0" class="a" style="inset:0">
-<div class="a st" style="left:96px;top:300px;width:888px"><span id="j5-w0" class="w">Et</span> <span id="j5-w1" class="w">pour</span> <span id="j5-w2" class="w">enfin</span> <span id="j5-w3" class="w">voir</span> <span id="j5-w4" class="w">vos</span> <span id="j5-w5" class="w">progrès</span> <span id="j5-w6" class="w">:</span> <span id="j5-w7" class="w">votre</span> <span id="j5-w8" class="w">corps,</span> <span id="j5-w9" class="w">analysé</span> <span id="j5-w10" class="w">en</span> <span id="j5-w11" class="w g">3D.</span></div>
+<div class="a st" style="left:80px;top:290px;width:920px"><span id="j5-w0" class="w">Et</span> <span id="j5-w1" class="w">pour</span> <span id="j5-w2" class="w">enfin</span> <span id="j5-w3" class="w">voir</span> <span id="j5-w4" class="w">vos</span> <span id="j5-w5" class="w">progrès</span> <span id="j5-w6" class="w">:</span> <span id="j5-w7" class="w">votre</span> <span id="j5-w8" class="w">corps,</span> <span id="j5-w9" class="w">analysé</span> <span id="j5-w10" class="w">en</span> <span id="j5-w11" class="w g">3D.</span></div>
 
-<div id="j5-m" class="a" style="left:60px;top:590px;width:400px"><img src="assets/img/m60.png" alt="" style="display:block;width:400px"></div>
-<div id="j5-c" class="carte" style="left:440px;top:760px;width:580px;padding:40px 44px">
-  <div class="etiq">Balance 3D</div>
-  <p class="corps" style="font-size:42px;margin-top:16px">Composition<br>corporelle</p>
-  <div class="barre-fond" style="margin-top:30px"><div id="j5-bar" class="barre-or"></div></div>
-  <p class="corps" style="font-size:30px;margin-top:14px;color:rgba(244,241,236,.6)">Analyse en 3D</p>
+<div id="j5-m" class="a" style="left:20px;top:600px;width:500px"><img src="assets/img/m60.png" alt="" style="display:block;width:500px"></div>
+<div id="j5-c" class="carte" style="left:450px;top:720px;width:580px;padding:46px 48px 48px">
+  <div class="etiq" style="font-size:30px">Balance 3D</div>
+  <p class="corps" style="font-size:50px;margin-top:24px;line-height:1.15">Composition<br>corporelle</p>
+  <div class="barre-fond" style="margin-top:40px;height:22px"><div id="j5-bar" class="barre-or"></div></div>
+  <p class="corps" style="font-size:34px;margin-top:20px;color:rgba(244,241,236,.65)">Analyse en 3D</p>
 </div>
 </div>
         </div>
@@ -81,8 +83,9 @@
         tl.to("#j5-w9", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 2.405);
         tl.to("#j5-w10", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 2.777);
         tl.to("#j5-w11", { color: "#B8A07E", duration: 0.08, ease: "none" }, 2.883);
-        tl.fromTo("#j5-m", { x: -80, opacity: 0, scale: 1, y: 0 }, { scale: 1, y: 0, x: 0, opacity: 1, rotation: 0, duration: 0.45, ease: "back.out(1.5)" }, 0.000);
-        tl.fromTo("#j5-c", { scale: 0.86, y: 50, opacity: 0 }, { scale: 1, y: 0, x: 0, opacity: 1, rotation: 0, duration: 0.45, ease: "back.out(1.5)" }, 0.200);
+        tl.fromTo("#j5-w11", { scale: 1.16 }, { scale: 1, duration: 0.4, ease: "back.out(2)", transformOrigin: "50% 70%", immediateRender: false }, 2.883);
+        tl.fromTo("#j5-m", { x: -80, opacity: 0, scale: 1, y: 0 }, { scale: 1, y: 0, x: 0, opacity: 1, rotation: 0, duration: 0.5, ease: "back.out(1.7)" }, 0.000);
+        tl.fromTo("#j5-c", { scale: 0.8, y: 90, opacity: 0 }, { scale: 1, y: 0, x: 0, opacity: 1, rotation: 0, duration: 0.5, ease: "back.out(1.7)" }, 0.200);
         tl.to("#j5-m", { y: -16, duration: 3.033, ease: "sine.inOut" }, 0.500);
         tl.fromTo("#j5-bar", { scaleX: 0 }, { scaleX: 1, duration: 2.307, ease: "power1.inOut" }, 0.417);
 

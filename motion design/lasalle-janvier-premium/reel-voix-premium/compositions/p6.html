@@ -39,8 +39,10 @@
 .fr .etiq { font-family: "DM Sans", sans-serif; font-weight: 500; font-size: 28px; letter-spacing: .14em; text-transform: uppercase; color: #B8A07E; white-space: nowrap; line-height: 1; }
 .fr .puce { display: inline-flex; align-items: center; gap: 12px; padding: 14px 28px; border-radius: 999px; background: rgba(244,241,236,.12); font-family: "DM Sans", sans-serif; font-weight: 700; font-size: 32px; color: #F4F1EC; white-space: nowrap; line-height: 1; }
 .fr .puce.or { background: #B8A07E; color: #0D0D0D; }
-.fr .st { font-family: "DM Sans", sans-serif; font-weight: 700; font-size: 60px; line-height: 1.14; letter-spacing: -.015em; }
-.fr .st .w { color: rgba(244,241,236,.45); }
+.fr .st { font-family: "DM Sans", sans-serif; font-weight: 700; font-size: 64px; line-height: 1.24; letter-spacing: -.015em; }
+.fr .st .w { display: inline-block; color: rgba(244,241,236,.42); }
+.fr .bande { overflow: hidden; -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 50%); mask-image: linear-gradient(180deg, transparent 0%, #000 50%); }
+.fr .bande img { display: block; width: 100%; height: 100%; object-fit: cover; opacity: .5; }
 .fr .st .w.g { color: rgba(184,160,126,.6); }
 .fr .coche { width: 46px; height: 46px; border-radius: 12px; border: 4px solid rgba(244,241,236,.5); flex: none; }
 .fr .ok { width: 64px; height: 64px; border-radius: 50%; background: #B8A07E; position: relative; flex: none; }
@@ -55,14 +57,15 @@
       <div id="p6-root" data-composition-id="p6" data-width="1080" data-height="1920" data-duration="2.1667">
         <div id="p6-scene" class="fr clip" data-start="0" data-duration="2.1667" data-track-index="0" style="width:1080px;height:1920px">
 <div id="p6-c0" class="a" style="inset:0">
-<div class="a st" style="left:96px;top:300px;width:888px"><span id="p6-w0" class="w">Le</span> <span id="p6-w1" class="w">tout,</span> <span id="p6-w2" class="w g">sans</span> <span id="p6-w3" class="w g">engagement</span> <span id="p6-w4" class="w">sur</span> <span id="p6-w5" class="w">l’option.</span></div>
+<div class="a st" style="left:80px;top:290px;width:920px"><span id="p6-w0" class="w">Le</span> <span id="p6-w1" class="w">tout,</span> <span id="p6-w2" class="w g">sans</span> <span id="p6-w3" class="w g">engagement</span> <span id="p6-w4" class="w">sur</span> <span id="p6-w5" class="w">l’option.</span></div>
 
-<div id="p6-c" class="carte" style="left:110px;top:640px;width:860px;padding:44px 52px">
-  <div style="display:flex;align-items:center;justify-content:space-between"><span class="etiq">Option Premium</span>
-    <div id="p6-sw" style="width:150px;height:84px;border-radius:42px;background:rgba(244,241,236,.18);position:relative"><div id="p6-k" style="position:absolute;left:8px;top:8px;width:68px;height:68px;border-radius:50%;background:#F4F1EC"></div></div></div>
-  <div class="t9" style="font-size:112px;margin-top:26px">Sans engagement</div>
-  <div class="t9 or" style="font-size:112px">sur l’option.</div>
-  <p class="corps" style="font-size:36px;margin-top:18px;color:rgba(244,241,236,.75)">Résiliable à tout moment.</p>
+<div id="p6-bd" class="a bande" style="left:0;top:1220px;width:1080px;height:700px"><img id="p6-bdi" src="assets/img/photo-smith.jpg" alt="" style="object-position:50% 30%"></div>
+<div id="p6-c" class="carte" style="left:70px;top:620px;width:940px;padding:52px 56px 52px">
+  <div style="display:flex;align-items:center;justify-content:space-between"><span class="etiq" style="font-size:30px">Option Premium</span>
+    <div id="p6-sw" style="width:170px;height:94px;border-radius:47px;background:rgba(244,241,236,.18);position:relative"><div id="p6-k" style="position:absolute;left:9px;top:9px;width:76px;height:76px;border-radius:50%;background:#F4F1EC"></div></div></div>
+  <div class="t9" style="font-size:118px;margin-top:40px">Sans engagement</div>
+  <div class="t9 or" style="font-size:118px;margin-top:6px">sur l’option.</div>
+  <p class="corps" style="font-size:40px;margin-top:28px;color:rgba(244,241,236,.78)">Résiliable à tout moment.</p>
 </div>
 </div>
         </div>
@@ -72,13 +75,17 @@
         tl.to("#p6-w0", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 0.126);
         tl.to("#p6-w1", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 0.224);
         tl.to("#p6-w2", { color: "#B8A07E", duration: 0.08, ease: "none" }, 0.566);
+        tl.fromTo("#p6-w2", { scale: 1.16 }, { scale: 1, duration: 0.4, ease: "back.out(2)", transformOrigin: "50% 70%", immediateRender: false }, 0.566);
         tl.to("#p6-w3", { color: "#B8A07E", duration: 0.08, ease: "none" }, 0.761);
+        tl.fromTo("#p6-w3", { scale: 1.16 }, { scale: 1, duration: 0.4, ease: "back.out(2)", transformOrigin: "50% 70%", immediateRender: false }, 0.761);
         tl.to("#p6-w4", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 1.249);
         tl.to("#p6-w5", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 1.396);
-        tl.fromTo("#p6-c", { scale: 0.86, y: 50, opacity: 0 }, { scale: 1, y: 0, x: 0, opacity: 1, rotation: 0, duration: 0.45, ease: "back.out(1.5)" }, 0.000);
+        tl.fromTo("#p6-bdi", { scale: 1.0 }, { scale: 1.08, duration: 2.167, ease: "none", transformOrigin: "50% 40%" }, 0);
+        tl.fromTo("#p6-bd", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power1.out" }, 0);
+        tl.fromTo("#p6-c", { scale: 0.8, y: 90, opacity: 0 }, { scale: 1, y: 0, x: 0, opacity: 1, rotation: 0, duration: 0.5, ease: "back.out(1.7)" }, 0.000);
         tl.to("#p6-c", { y: -10, duration: 1.667, ease: "sine.inOut" }, 0.500);
         tl.to("#p6-sw", { backgroundColor: "#B8A07E", duration: 0.2 }, 0.45);
-        tl.to("#p6-k", { x: 66, backgroundColor: "#0D0D0D", duration: 0.3, ease: "back.out(2)" }, 0.45);
+        tl.to("#p6-k", { x: 76, backgroundColor: "#0D0D0D", duration: 0.3, ease: "back.out(2)" }, 0.45);
 
         window.__timelines["p6"] = tl;
       </script>

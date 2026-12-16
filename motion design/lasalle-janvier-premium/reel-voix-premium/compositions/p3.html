@@ -39,8 +39,10 @@
 .fr .etiq { font-family: "DM Sans", sans-serif; font-weight: 500; font-size: 28px; letter-spacing: .14em; text-transform: uppercase; color: #B8A07E; white-space: nowrap; line-height: 1; }
 .fr .puce { display: inline-flex; align-items: center; gap: 12px; padding: 14px 28px; border-radius: 999px; background: rgba(244,241,236,.12); font-family: "DM Sans", sans-serif; font-weight: 700; font-size: 32px; color: #F4F1EC; white-space: nowrap; line-height: 1; }
 .fr .puce.or { background: #B8A07E; color: #0D0D0D; }
-.fr .st { font-family: "DM Sans", sans-serif; font-weight: 700; font-size: 60px; line-height: 1.14; letter-spacing: -.015em; }
-.fr .st .w { color: rgba(244,241,236,.45); }
+.fr .st { font-family: "DM Sans", sans-serif; font-weight: 700; font-size: 64px; line-height: 1.24; letter-spacing: -.015em; }
+.fr .st .w { display: inline-block; color: rgba(244,241,236,.42); }
+.fr .bande { overflow: hidden; -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 50%); mask-image: linear-gradient(180deg, transparent 0%, #000 50%); }
+.fr .bande img { display: block; width: 100%; height: 100%; object-fit: cover; opacity: .5; }
 .fr .st .w.g { color: rgba(184,160,126,.6); }
 .fr .coche { width: 46px; height: 46px; border-radius: 12px; border: 4px solid rgba(244,241,236,.5); flex: none; }
 .fr .ok { width: 64px; height: 64px; border-radius: 50%; background: #B8A07E; position: relative; flex: none; }
@@ -55,12 +57,12 @@
       <div id="p3-root" data-composition-id="p3" data-width="1080" data-height="1920" data-duration="2.9667">
         <div id="p3-scene" class="fr" style="width:1080px;height:1920px">
 <div id="p3-c0" class="a" style="inset:0">
-<div class="a st" style="left:96px;top:300px;width:888px"><span id="p3-w0" class="w">La</span> <span id="p3-w1" class="w">salle</span> <span id="p3-w2" class="w">de</span> <span id="p3-w3" class="w g">posing,</span> <span id="p3-w4" class="w">pour</span> <span id="p3-w5" class="w">vos</span> <span id="p3-w6" class="w">photos</span> <span id="p3-w7" class="w">et</span> <span id="p3-w8" class="w">vos</span> <span id="p3-w9" class="w">vidéos.</span></div>
+<div class="a st" style="left:80px;top:290px;width:920px"><span id="p3-w0" class="w">La</span> <span id="p3-w1" class="w">salle</span> <span id="p3-w2" class="w">de</span> <span id="p3-w3" class="w g">posing,</span> <span id="p3-w4" class="w">pour</span> <span id="p3-w5" class="w">vos</span> <span id="p3-w6" class="w">photos</span> <span id="p3-w7" class="w">et</span> <span id="p3-w8" class="w">vos</span> <span id="p3-w9" class="w">vidéos.</span></div>
 
-<div id="p3-v" class="a photo-r" style="left:70px;top:570px;width:940px;height:590px">
-  <video id="p3-video" src="assets/video/posing.mp4" muted playsinline data-start="0" data-duration="2.9667" data-track-index="1" style="display:block;width:940px;height:940px;margin-top:-180px;object-fit:cover"></video>
+<div id="p3-v" class="a photo-r" style="left:40px;top:590px;width:1000px;height:1000px">
+  <video id="p3-video" src="assets/video/posing.mp4" muted playsinline data-start="0" data-duration="2.9667" data-track-index="1" style="display:block;width:1000px;height:1000px;object-fit:cover"></video>
 </div>
-<div id="p3-c" class="a" style="left:70px;top:1178px;display:flex;gap:16px"><span class="puce or">Salle de posing</span><span class="puce">Photos et vidéos</span></div>
+<div id="p3-c" class="a" style="left:80px;top:630px;display:flex;gap:18px"><span class="puce or" style="font-size:36px">Salle de posing</span><span class="puce" style="font-size:36px;background:rgba(13,13,13,.75)">Photos et vidéos</span></div>
 </div>
         </div>
       </div>
@@ -70,14 +72,15 @@
         tl.to("#p3-w1", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 0.236);
         tl.to("#p3-w2", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 0.515);
         tl.to("#p3-w3", { color: "#B8A07E", duration: 0.08, ease: "none" }, 0.627);
+        tl.fromTo("#p3-w3", { scale: 1.16 }, { scale: 1, duration: 0.4, ease: "back.out(2)", transformOrigin: "50% 70%", immediateRender: false }, 0.627);
         tl.to("#p3-w4", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 1.128);
         tl.to("#p3-w5", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 1.351);
         tl.to("#p3-w6", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 1.518);
         tl.to("#p3-w7", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 1.853);
         tl.to("#p3-w8", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 1.964);
         tl.to("#p3-w9", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 2.131);
-        tl.fromTo("#p3-v", { scale: 0.86, y: 50, opacity: 0 }, { scale: 1, y: 0, x: 0, opacity: 1, rotation: 0, duration: 0.45, ease: "back.out(1.5)" }, 0.000);
-        tl.fromTo("#p3-c", { y: 30, opacity: 0, scale: 1 }, { scale: 1, y: 0, x: 0, opacity: 1, rotation: 0, duration: 0.45, ease: "back.out(1.5)" }, 0.350);
+        tl.fromTo("#p3-v", { scale: 0.8, y: 90, opacity: 0 }, { scale: 1, y: 0, x: 0, opacity: 1, rotation: 0, duration: 0.5, ease: "back.out(1.7)" }, 0.000);
+        tl.fromTo("#p3-c", { y: -30, opacity: 0, scale: 1 }, { scale: 1, y: 0, x: 0, opacity: 1, rotation: 0, duration: 0.5, ease: "back.out(1.7)" }, 0.350);
 
         window.__timelines["p3"] = tl;
       </script>
