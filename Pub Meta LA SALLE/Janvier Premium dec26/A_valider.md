@@ -30,7 +30,28 @@ musique de la Sound Collection dans Instagram). Contrôles : `controles/QC_janvi
     Reel. Une coupe à 12 s est possible pour la story.
 11. ⚠ **Musique** : contrôlée par mesures seulement, à écouter.
 
-## Voix off (demande du 16/12/2026, 20 h 57)
+## Versions voix off au format TikTok (16/12/2026, 21 h 20)
+
+Sur le modèle de la vidéo ZAP envoyée par Mehdi : voix qui raconte, sous-titres qui s'allument mot à mot, cartes façon
+widgets (verre sombre, accents or), chiffres qui défilent, question finale pour faire commenter. Fichiers :
+`LA_SALLE_Janvier_reel_voix_Plus_d_excuses_9x16.mp4` (26,7 s) et `LA_SALLE_Janvier_reel_voix_Option_Premium_9x16.mp4`
+(30,3 s), chacun aussi en version « sans musique » (voix et bruitages). Contrôles : `controles/QC_janvier_premium_voix.txt`.
+
+12. ⚠ **Voix provisoire** (Kokoro, la seule voix française gratuite disponible ici). Les vidéos se recalent toutes
+    seules sur une autre voix : déposer les répliques j1…j8 et p1…p8 (une par fichier) et relancer
+    `son_voix.py`, `build_voix.py`, le rendu et `livrer_voix.py`.
+    Pistes pour une voix plus humaine : ouvrir l'accès à huggingface.co (réglages de Claude, Capacités) pour utiliser
+    Chatterbox, gratuit et sous licence MIT ; ElevenLabs avec un abonnement payant (licence commerciale) ; Google AI
+    Studio comme en octobre ; ou une vraie voix enregistrée au téléphone par quelqu'un de l'équipe. Le compte Higgsfield
+    relié n'a plus de crédits.
+13. ⚠ **Cartes façon widgets** : ce sont des visuels, pas des écrans d'une vraie application ; elles ne montrent que des
+    informations réelles (horaires, parking, prix, services), aucune donnée d'adhérent. Le « Lundi 4 janvier · Reprendre
+    le sport » est un exemple de bonne résolution, pas un vrai agenda.
+14. ⚠ **Durée** : 27 et 30 s, plus longues que la vidéo ZAP (20 s). Avec une voix plus rapide ou un texte raccourci,
+    on peut descendre vers 20 s.
+15. ⚠ **Halos lumineux du fond** : légers dégradés, demandés par ce format alors que la charte n'en prévoit pas.
+
+## Premier essai de voix off (demande du 16/12/2026, 20 h 57)
 
 Essais livrés avec la voix française gratuite de Kokoro (ff_siwis, voix féminine, licence Apache-2.0 : usage commercial
 sans crédit) : `Essai_voix_Kokoro_janvier.m4a` et `Essai_voix_Kokoro_premium.m4a`, environ 18 s chacun. Avec la voix,
