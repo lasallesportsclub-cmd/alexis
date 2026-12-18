@@ -39,11 +39,12 @@
 .fr .etiq { font-family: "DM Sans", sans-serif; font-weight: 500; font-size: 28px; letter-spacing: .14em; text-transform: uppercase; color: #B8A07E; white-space: nowrap; line-height: 1; }
 .fr .puce { display: inline-flex; align-items: center; gap: 12px; padding: 14px 28px; border-radius: 999px; background: rgba(244,241,236,.12); font-family: "DM Sans", sans-serif; font-weight: 700; font-size: 32px; color: #F4F1EC; white-space: nowrap; line-height: 1; }
 .fr .puce.or { background: #B8A07E; color: #0D0D0D; }
-.fr .st { font-family: "DM Sans", sans-serif; font-weight: 700; font-size: 64px; line-height: 1.24; letter-spacing: -.015em; }
-.fr .st .w { display: inline-block; color: rgba(244,241,236,.42); }
+.fr .st { font-family: "Barlow Condensed", sans-serif; font-weight: 800; text-transform: uppercase; line-height: 1.05; letter-spacing: .01em; color: #F4F1EC; }
+.fr .st .w { display: inline-block; color: #F4F1EC; }
+.fr .st .pill { display: inline-block; background: #B8A07E; color: #0D0D0D; padding: .03em .14em 0; border-radius: .12em; }
 .fr .bande { overflow: hidden; -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 50%); mask-image: linear-gradient(180deg, transparent 0%, #000 50%); }
 .fr .bande img { display: block; width: 100%; height: 100%; object-fit: cover; opacity: .5; }
-.fr .st .w.g { color: rgba(184,160,126,.6); }
+.fr .st .w.g { color: #F4F1EC; }
 .fr .coche { width: 46px; height: 46px; border-radius: 12px; border: 4px solid rgba(244,241,236,.5); flex: none; }
 .fr .ok { width: 64px; height: 64px; border-radius: 50%; background: #B8A07E; position: relative; flex: none; }
 .fr .ok::after { content: ""; position: absolute; left: 20px; top: 12px; width: 16px; height: 30px; border: solid #0D0D0D; border-width: 0 8px 8px 0; transform: rotate(45deg); }
@@ -57,7 +58,7 @@
       <div id="j4-root" data-composition-id="j4" data-width="1080" data-height="1920" data-duration="2.9667">
         <div id="j4-scene" class="fr clip" data-start="0" data-duration="2.9667" data-track-index="0" style="width:1080px;height:1920px">
 <div id="j4-c0" class="a" style="inset:0">
-<div class="a st" style="left:80px;top:290px;width:920px;font-size:64px"><span id="j4-w0" class="w">Pas</span> <span id="j4-w1" class="w">de</span> <span id="j4-w2" class="w">place</span> <span id="j4-w3" class="w">pour</span> <span id="j4-w4" class="w">vous</span> <span id="j4-w5" class="w">garer ?</span> <span id="j4-w6" class="w g">200</span> <span id="j4-w7" class="w">places</span> <span id="j4-w8" class="w">de</span> <span id="j4-w9" class="w">parking.</span></div>
+<div class="a st" style="left:80px;top:290px;width:920px;font-size:88px"><span id="j4-w0" class="w">Pas</span> <span id="j4-w1" class="w">de</span> <span id="j4-w2" class="w">place</span> <span id="j4-w3" class="w">pour</span> <span id="j4-w4" class="w">vous</span> <span id="j4-w5" class="w">garer ?</span> <span id="j4-w6" class="w g"><span class="pill">200</span></span> <span id="j4-w7" class="w">places</span> <span id="j4-w8" class="w">de</span> <span id="j4-w9" class="w">parking.</span></div>
 
 <div id="j4-bd" class="a bande" style="left:0;top:1160px;width:1080px;height:760px"><img id="j4-bdi" src="assets/img/photo-smith.jpg" alt="" style="object-position:50% 30%"></div>
 <div id="j4-p" class="carte" style="left:70px;top:630px;width:940px;padding:52px 56px 48px">
@@ -65,30 +66,34 @@
     <div style="width:176px;height:176px;border-radius:38px;background:#B8A07E;display:flex;align-items:center;justify-content:center"><span class="t9" style="font-size:150px;color:#0D0D0D">P</span></div>
     <div><div class="etiq" style="font-size:32px">Parking</div><p class="corps" style="font-size:38px;margin-top:16px;color:rgba(244,241,236,.72)">Urban Valley · Conflans</p></div>
   </div>
-  <div style="display:flex;align-items:baseline;gap:26px;margin-top:40px"><span id="j4-n" class="t9 or num" style="font-size:290px">200</span><span class="t8" style="font-size:100px">places</span></div>
+  <div id="j4-nr" style="display:flex;align-items:baseline;gap:26px;margin-top:40px"><span id="j4-n" class="t9 or num" style="font-size:290px">200</span><span class="t8" style="font-size:100px">places</span></div>
 </div>
 </div>
+<div id="j4-fl" class="a" style="inset:0;background:#F4F1EC;opacity:0"></div>
         </div>
       </div>
       <script>
         const tl = gsap.timeline({ paused: true });
-        tl.to("#j4-w0", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 0.112);
-        tl.to("#j4-w1", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 0.273);
-        tl.to("#j4-w2", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 0.380);
-        tl.to("#j4-w3", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 0.648);
-        tl.to("#j4-w4", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 0.863);
-        tl.to("#j4-w5", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 1.077);
-        tl.to("#j4-w6", { color: "#B8A07E", duration: 0.08, ease: "none" }, 1.506);
-        tl.fromTo("#j4-w6", { scale: 1.16 }, { scale: 1, duration: 0.4, ease: "back.out(2)", transformOrigin: "50% 70%", immediateRender: false }, 1.506);
-        tl.to("#j4-w7", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 1.667);
-        tl.to("#j4-w8", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 1.989);
-        tl.to("#j4-w9", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 2.096);
+        tl.fromTo("#j4-w0", { opacity: 0, scale: 0.35, y: 36 }, { opacity: 1, scale: 1, y: 0, duration: 0.26, ease: "back.out(2.8)", transformOrigin: "50% 85%" }, 0.112);
+        tl.fromTo("#j4-w1", { opacity: 0, scale: 0.35, y: 36 }, { opacity: 1, scale: 1, y: 0, duration: 0.26, ease: "back.out(2.8)", transformOrigin: "50% 85%" }, 0.273);
+        tl.fromTo("#j4-w2", { opacity: 0, scale: 0.35, y: 36 }, { opacity: 1, scale: 1, y: 0, duration: 0.26, ease: "back.out(2.8)", transformOrigin: "50% 85%" }, 0.380);
+        tl.fromTo("#j4-w3", { opacity: 0, scale: 0.35, y: 36 }, { opacity: 1, scale: 1, y: 0, duration: 0.26, ease: "back.out(2.8)", transformOrigin: "50% 85%" }, 0.648);
+        tl.fromTo("#j4-w4", { opacity: 0, scale: 0.35, y: 36 }, { opacity: 1, scale: 1, y: 0, duration: 0.26, ease: "back.out(2.8)", transformOrigin: "50% 85%" }, 0.863);
+        tl.fromTo("#j4-w5", { opacity: 0, scale: 0.35, y: 36 }, { opacity: 1, scale: 1, y: 0, duration: 0.26, ease: "back.out(2.8)", transformOrigin: "50% 85%" }, 1.077);
+        tl.fromTo("#j4-w6", { opacity: 0, scale: 2.1, rotation: -7 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.34, ease: "power4.out", transformOrigin: "50% 60%" }, 1.506);
+        tl.fromTo("#j4-c0", { scale: 1.045 }, { scale: 1, duration: 0.32, ease: "power2.out", transformOrigin: "50% 40%", immediateRender: false }, 1.556);
+        tl.fromTo("#j4-w7", { opacity: 0, scale: 0.35, y: 36 }, { opacity: 1, scale: 1, y: 0, duration: 0.26, ease: "back.out(2.8)", transformOrigin: "50% 85%" }, 1.667);
+        tl.fromTo("#j4-w8", { opacity: 0, scale: 0.35, y: 36 }, { opacity: 1, scale: 1, y: 0, duration: 0.26, ease: "back.out(2.8)", transformOrigin: "50% 85%" }, 1.989);
+        tl.fromTo("#j4-w9", { opacity: 0, scale: 0.35, y: 36 }, { opacity: 1, scale: 1, y: 0, duration: 0.26, ease: "back.out(2.8)", transformOrigin: "50% 85%" }, 2.096);
         tl.fromTo("#j4-bdi", { scale: 1.0 }, { scale: 1.08, duration: 2.967, ease: "none", transformOrigin: "50% 40%" }, 0);
         tl.fromTo("#j4-bd", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power1.out" }, 0);
-        tl.fromTo("#j4-p", { scale: 0.8, y: 90, opacity: 0 }, { scale: 1, y: 0, x: 0, opacity: 1, rotation: 0, duration: 0.5, ease: "back.out(1.7)" }, 0.000);
+        tl.fromTo("#j4-p", { scale: 0.6, y: 140, opacity: 0 }, { scale: 1, y: 0, x: 0, opacity: 1, rotation: 0, duration: 0.45, ease: "back.out(2.3)" }, 0.000);
         tl.to("#j4-p", { y: -12, duration: 2.467, ease: "sine.inOut" }, 0.500);
+        tl.fromTo("#j4-nr", { scale: 1.8, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.32, ease: "power4.out", transformOrigin: "left center" }, 1.156);
         { const o = { v: 0 }; const e = document.querySelector("#j4-n");
-          tl.to(o, { v: 200, duration: 1.0, ease: "power2.out", onUpdate: () => { e.textContent = Math.round(o.v).toLocaleString("fr-FR"); } }, 0.250); }
+          tl.to(o, { v: 200, duration: 0.75, ease: "power2.out", onUpdate: () => { e.textContent = Math.round(o.v).toLocaleString("fr-FR"); } }, 1.156); }
+        tl.fromTo("#j4-n", { scale: 1.25 }, { scale: 1, duration: 0.32, ease: "back.out(3)", transformOrigin: "50% 60%", immediateRender: false }, 1.906);
+        tl.fromTo("#j4-fl", { opacity: 0.16 }, { opacity: 0, duration: 0.2, ease: "power2.out" }, 0);
 
         window.__timelines["j4"] = tl;
       </script>

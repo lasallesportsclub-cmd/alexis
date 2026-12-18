@@ -39,11 +39,12 @@
 .fr .etiq { font-family: "DM Sans", sans-serif; font-weight: 500; font-size: 28px; letter-spacing: .14em; text-transform: uppercase; color: #B8A07E; white-space: nowrap; line-height: 1; }
 .fr .puce { display: inline-flex; align-items: center; gap: 12px; padding: 14px 28px; border-radius: 999px; background: rgba(244,241,236,.12); font-family: "DM Sans", sans-serif; font-weight: 700; font-size: 32px; color: #F4F1EC; white-space: nowrap; line-height: 1; }
 .fr .puce.or { background: #B8A07E; color: #0D0D0D; }
-.fr .st { font-family: "DM Sans", sans-serif; font-weight: 700; font-size: 64px; line-height: 1.24; letter-spacing: -.015em; }
-.fr .st .w { display: inline-block; color: rgba(244,241,236,.42); }
+.fr .st { font-family: "Barlow Condensed", sans-serif; font-weight: 800; text-transform: uppercase; line-height: 1.05; letter-spacing: .01em; color: #F4F1EC; }
+.fr .st .w { display: inline-block; color: #F4F1EC; }
+.fr .st .pill { display: inline-block; background: #B8A07E; color: #0D0D0D; padding: .03em .14em 0; border-radius: .12em; }
 .fr .bande { overflow: hidden; -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 50%); mask-image: linear-gradient(180deg, transparent 0%, #000 50%); }
 .fr .bande img { display: block; width: 100%; height: 100%; object-fit: cover; opacity: .5; }
-.fr .st .w.g { color: rgba(184,160,126,.6); }
+.fr .st .w.g { color: #F4F1EC; }
 .fr .coche { width: 46px; height: 46px; border-radius: 12px; border: 4px solid rgba(244,241,236,.5); flex: none; }
 .fr .ok { width: 64px; height: 64px; border-radius: 50%; background: #B8A07E; position: relative; flex: none; }
 .fr .ok::after { content: ""; position: absolute; left: 20px; top: 12px; width: 16px; height: 30px; border: solid #0D0D0D; border-width: 0 8px 8px 0; transform: rotate(45deg); }
@@ -57,31 +58,33 @@
       <div id="j7-root" data-composition-id="j7" data-width="1080" data-height="1920" data-duration="1.4667">
         <div id="j7-scene" class="fr clip" data-start="0" data-duration="1.4667" data-track-index="0" style="width:1080px;height:1920px">
 <div id="j7-c0" class="a" style="inset:0">
-<div class="a st" style="left:80px;top:290px;width:920px;font-size:64px"><span id="j7-w0" class="w">Et</span> <span id="j7-w1" class="w">votre</span> <span id="j7-w2" class="w">bilan</span> <span id="j7-w3" class="w g">3D</span> <span id="j7-w4" class="w">aussi.</span></div>
+<div class="a st" style="left:80px;top:290px;width:920px;font-size:100px"><span id="j7-w0" class="w">Et</span> <span id="j7-w1" class="w">votre</span> <span id="j7-w2" class="w">bilan</span> <span id="j7-w3" class="w g"><span class="pill">3D</span></span> <span id="j7-w4" class="w">aussi.</span></div>
 <div id="j7-bd" class="a bande" style="left:0;top:1190px;width:1080px;height:730px"><img id="j7-bdi" src="assets/img/photo-rack.jpg" alt="" style="object-position:50% 30%"></div>
 <div id="j7-offre" class="carte or" style="left:70px;top:590px;width:940px;padding:52px 60px 50px">
-  <div style="display:flex;align-items:center;gap:20px"><span class="puce or" style="font-size:34px">Janvier</span><div class="plus" style="width:44px;height:44px"><i style="left:0;top:17px;width:44px;height:10px"></i><i style="left:0;top:0;width:44px;height:44px;clip-path:polygon(26.2px 0,36.2px 0,17.8px 44px,7.8px 44px)"></i></div><span class="etiq" style="font-size:30px">Option Premium</span></div>
-  <div class="t9" style="font-size:92px;margin-top:40px">4 premières semaines</div>
+  <div id="j7-or1" style="display:flex;align-items:center;gap:20px"><span class="puce or" style="font-size:34px">Janvier</span><div class="plus" style="width:44px;height:44px"><i style="left:0;top:17px;width:44px;height:10px"></i><i style="left:0;top:0;width:44px;height:44px;clip-path:polygon(26.2px 0,36.2px 0,17.8px 44px,7.8px 44px)"></i></div><span class="etiq" style="font-size:30px">Option Premium</span></div>
+  <div id="j7-or2" class="t9" style="font-size:92px;margin-top:40px">4 premières semaines</div>
   <div id="j7-off" class="t9" style="font-size:196px;margin-top:10px;color:#B8A07E">Offertes.</div>
-  <p class="corps" style="font-size:38px;margin-top:22px;white-space:nowrap">puis 2&nbsp;€ TTC/sem. (8&nbsp;€ toutes les 4&nbsp;sem.)</p>
+  <p id="j7-oq" class="corps" style="font-size:38px;margin-top:22px;white-space:nowrap">puis 2&nbsp;€ TTC/sem. (8&nbsp;€ toutes les 4&nbsp;sem.)</p>
 </div>
 <div id="j7-b" class="carte or" style="left:200px;top:1150px;width:810px;padding:26px 44px;display:flex;align-items:center;gap:30px">
   <div class="ok"></div><div class="t8" style="font-size:72px">Bilan 3D</div><div class="t9 or" style="font-size:86px">offert.</div>
 </div>
 </div>
+<div id="j7-fl" class="a" style="inset:0;background:#F4F1EC;opacity:0"></div>
         </div>
       </div>
       <script>
         const tl = gsap.timeline({ paused: true });
-        tl.to("#j7-w0", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 0.113);
-        tl.to("#j7-w1", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 0.215);
-        tl.to("#j7-w2", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 0.471);
-        tl.to("#j7-w3", { color: "#B8A07E", duration: 0.08, ease: "none" }, 0.726);
-        tl.fromTo("#j7-w3", { scale: 1.16 }, { scale: 1, duration: 0.4, ease: "back.out(2)", transformOrigin: "50% 70%", immediateRender: false }, 0.726);
-        tl.to("#j7-w4", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 0.828);
+        tl.fromTo("#j7-w0", { opacity: 0, scale: 0.35, y: 36 }, { opacity: 1, scale: 1, y: 0, duration: 0.26, ease: "back.out(2.8)", transformOrigin: "50% 85%" }, 0.113);
+        tl.fromTo("#j7-w1", { opacity: 0, scale: 0.35, y: 36 }, { opacity: 1, scale: 1, y: 0, duration: 0.26, ease: "back.out(2.8)", transformOrigin: "50% 85%" }, 0.215);
+        tl.fromTo("#j7-w2", { opacity: 0, scale: 0.35, y: 36 }, { opacity: 1, scale: 1, y: 0, duration: 0.26, ease: "back.out(2.8)", transformOrigin: "50% 85%" }, 0.471);
+        tl.fromTo("#j7-w3", { opacity: 0, scale: 2.1, rotation: -7 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.34, ease: "power4.out", transformOrigin: "50% 60%" }, 0.726);
+        tl.fromTo("#j7-c0", { scale: 1.045 }, { scale: 1, duration: 0.32, ease: "power2.out", transformOrigin: "50% 40%", immediateRender: false }, 0.776);
+        tl.fromTo("#j7-w4", { opacity: 0, scale: 0.35, y: 36 }, { opacity: 1, scale: 1, y: 0, duration: 0.26, ease: "back.out(2.8)", transformOrigin: "50% 85%" }, 0.828);
         tl.set("#j7-bd", { opacity: 1 }, 0);
         tl.fromTo("#j7-offre", { y: 30 }, { y: 0, duration: 0.4, ease: "power3.out" }, 0);
-        tl.fromTo("#j7-b", { x: 320, opacity: 0, scale: 1, y: 0 }, { scale: 1, y: 0, x: 0, opacity: 1, rotation: 0, duration: 0.5, ease: "back.out(1.4)" }, 0.300);
+        tl.fromTo("#j7-b", { x: 320, opacity: 0, scale: 1, y: 0 }, { scale: 1, y: 0, x: 0, opacity: 1, rotation: 0, duration: 0.45, ease: "back.out(1.4)" }, 0.300);
+        tl.fromTo("#j7-fl", { opacity: 0.16 }, { opacity: 0, duration: 0.2, ease: "power2.out" }, 0);
 
         window.__timelines["j7"] = tl;
       </script>

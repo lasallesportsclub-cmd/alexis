@@ -75,7 +75,10 @@ def texte(projet):
 def manquants(attendus, t):
     norm = lambda x: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", x))
                             .replace(" ", " ").replace(" ", " ").replace("’", "'")).strip()
-    return [a for a in attendus if norm(a) not in t]
+    # comparaison sans espaces ni casse : les sous-titres des versions voix off sont en capitales (CSS) et la
+    # ponctuation des mots-clés est dans sa propre balise, à côté du pavé or
+    serre = lambda x: re.sub(r"\s+", "", x).lower()
+    return [a for a in attendus if serre(norm(a)) not in serre(t)]
 
 
 def trouves(t):

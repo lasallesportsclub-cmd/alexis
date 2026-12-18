@@ -39,11 +39,12 @@
 .fr .etiq { font-family: "DM Sans", sans-serif; font-weight: 500; font-size: 28px; letter-spacing: .14em; text-transform: uppercase; color: #B8A07E; white-space: nowrap; line-height: 1; }
 .fr .puce { display: inline-flex; align-items: center; gap: 12px; padding: 14px 28px; border-radius: 999px; background: rgba(244,241,236,.12); font-family: "DM Sans", sans-serif; font-weight: 700; font-size: 32px; color: #F4F1EC; white-space: nowrap; line-height: 1; }
 .fr .puce.or { background: #B8A07E; color: #0D0D0D; }
-.fr .st { font-family: "DM Sans", sans-serif; font-weight: 700; font-size: 64px; line-height: 1.24; letter-spacing: -.015em; }
-.fr .st .w { display: inline-block; color: rgba(244,241,236,.42); }
+.fr .st { font-family: "Barlow Condensed", sans-serif; font-weight: 800; text-transform: uppercase; line-height: 1.05; letter-spacing: .01em; color: #F4F1EC; }
+.fr .st .w { display: inline-block; color: #F4F1EC; }
+.fr .st .pill { display: inline-block; background: #B8A07E; color: #0D0D0D; padding: .03em .14em 0; border-radius: .12em; }
 .fr .bande { overflow: hidden; -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 50%); mask-image: linear-gradient(180deg, transparent 0%, #000 50%); }
 .fr .bande img { display: block; width: 100%; height: 100%; object-fit: cover; opacity: .5; }
-.fr .st .w.g { color: rgba(184,160,126,.6); }
+.fr .st .w.g { color: #F4F1EC; }
 .fr .coche { width: 46px; height: 46px; border-radius: 12px; border: 4px solid rgba(244,241,236,.5); flex: none; }
 .fr .ok { width: 64px; height: 64px; border-radius: 50%; background: #B8A07E; position: relative; flex: none; }
 .fr .ok::after { content: ""; position: absolute; left: 20px; top: 12px; width: 16px; height: 30px; border: solid #0D0D0D; border-width: 0 8px 8px 0; transform: rotate(45deg); }
@@ -57,7 +58,7 @@
       <div id="p2-root" data-composition-id="p2" data-width="1080" data-height="1920" data-duration="3.1">
         <div id="p2-scene" class="fr clip" data-start="0" data-duration="3.1" data-track-index="0" style="width:1080px;height:1920px">
 <div id="p2-c0" class="a" style="inset:0">
-<div class="a st" style="left:80px;top:290px;width:920px;font-size:64px"><span id="p2-w0" class="w">Un</span> <span id="p2-w1" class="w">café</span> <span id="p2-w2" class="w">à</span> <span id="p2-w3" class="w">emporter.</span> <span id="p2-w4" class="w">Ou</span> <span id="p2-w5" class="w">l’option</span> <span id="p2-w6" class="w g">Premium.</span></div>
+<div class="a st" style="left:80px;top:290px;width:920px;font-size:100px"><span id="p2-w0" class="w">Un</span> <span id="p2-w1" class="w">café</span> <span id="p2-w2" class="w">à</span> <span id="p2-w3" class="w">emporter.</span> <span id="p2-w4" class="w">Ou</span> <span id="p2-w5" class="w">l’option</span> <span id="p2-w6" class="w g"><span class="pill">Premium</span><span>.</span></span></div>
 
 <div id="p2-bd" class="a bande" style="left:0;top:1300px;width:1080px;height:620px"><img id="p2-bdi" src="assets/img/photo-halteres.jpg" alt="" style="object-position:50% 30%"></div>
 <div id="p2-a" class="carte" style="left:70px;top:620px;width:440px;height:640px;padding:48px 44px">
@@ -67,27 +68,30 @@
 <div id="p2-b" class="carte or" style="left:540px;top:620px;width:470px;height:640px;padding:48px 44px">
   <div class="etiq">Option B</div>
   <div style="display:flex;align-items:center;gap:16px;margin-top:34px"><div class="plus" style="width:64px;height:64px"><i style="left:0;top:25px;width:64px;height:14px"></i><i style="left:0;top:0;width:64px;height:64px;clip-path:polygon(38.4px 0,52.4px 0,25.6px 64px,11.6px 64px)"></i></div><span class="t8" style="font-size:76px">Premium</span></div>
-  <p class="corps" style="font-size:36px;margin-top:34px;line-height:1.55">Salle de posing<br>Fontaine à boisson<br>sportive<br>Balance 3D</p>
+  <div id="p2-bl" class="corps" style="font-size:36px;margin-top:34px;line-height:1.55"><div>Salle de posing</div><div>Fontaine à boisson<br>sportive</div><div>Balance 3D</div></div>
 </div>
 </div>
+<div id="p2-fl" class="a" style="inset:0;background:#F4F1EC;opacity:0"></div>
         </div>
       </div>
       <script>
         const tl = gsap.timeline({ paused: true });
-        tl.to("#p2-w0", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 0.109);
-        tl.to("#p2-w1", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 0.248);
-        tl.to("#p2-w2", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 0.526);
-        tl.to("#p2-w3", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 0.666);
-        tl.to("#p2-w4", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 1.431);
-        tl.to("#p2-w5", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 1.570);
-        tl.to("#p2-w6", { color: "#B8A07E", duration: 0.08, ease: "none" }, 2.057);
-        tl.fromTo("#p2-w6", { scale: 1.16 }, { scale: 1, duration: 0.4, ease: "back.out(2)", transformOrigin: "50% 70%", immediateRender: false }, 2.057);
+        tl.fromTo("#p2-w0", { opacity: 0, scale: 0.35, y: 36 }, { opacity: 1, scale: 1, y: 0, duration: 0.26, ease: "back.out(2.8)", transformOrigin: "50% 85%" }, 0.109);
+        tl.fromTo("#p2-w1", { opacity: 0, scale: 0.35, y: 36 }, { opacity: 1, scale: 1, y: 0, duration: 0.26, ease: "back.out(2.8)", transformOrigin: "50% 85%" }, 0.248);
+        tl.fromTo("#p2-w2", { opacity: 0, scale: 0.35, y: 36 }, { opacity: 1, scale: 1, y: 0, duration: 0.26, ease: "back.out(2.8)", transformOrigin: "50% 85%" }, 0.526);
+        tl.fromTo("#p2-w3", { opacity: 0, scale: 0.35, y: 36 }, { opacity: 1, scale: 1, y: 0, duration: 0.26, ease: "back.out(2.8)", transformOrigin: "50% 85%" }, 0.666);
+        tl.fromTo("#p2-w4", { opacity: 0, scale: 0.35, y: 36 }, { opacity: 1, scale: 1, y: 0, duration: 0.26, ease: "back.out(2.8)", transformOrigin: "50% 85%" }, 1.431);
+        tl.fromTo("#p2-w5", { opacity: 0, scale: 0.35, y: 36 }, { opacity: 1, scale: 1, y: 0, duration: 0.26, ease: "back.out(2.8)", transformOrigin: "50% 85%" }, 1.570);
+        tl.fromTo("#p2-w6", { opacity: 0, scale: 2.1, rotation: -7 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.34, ease: "power4.out", transformOrigin: "50% 60%" }, 2.057);
+        tl.fromTo("#p2-c0", { scale: 1.045 }, { scale: 1, duration: 0.32, ease: "power2.out", transformOrigin: "50% 40%", immediateRender: false }, 2.107);
         tl.fromTo("#p2-bdi", { scale: 1.0 }, { scale: 1.08, duration: 3.100, ease: "none", transformOrigin: "50% 40%" }, 0);
         tl.fromTo("#p2-bd", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power1.out" }, 0);
-        tl.fromTo("#p2-a", { scale: 0.8, y: 90, opacity: 0 }, { scale: 1, y: 0, x: 0, opacity: 1, rotation: 0, duration: 0.5, ease: "back.out(1.7)" }, 0.000);
-        tl.fromTo("#p2-b", { x: 220, opacity: 0, scale: 1, y: 0 }, { scale: 1, y: 0, x: 0, opacity: 1, rotation: 0, duration: 0.5, ease: "power3.out" }, 1.690);
+        tl.fromTo("#p2-a", { scale: 0.6, y: 140, opacity: 0 }, { scale: 1, y: 0, x: 0, opacity: 1, rotation: 0, duration: 0.45, ease: "back.out(2.3)" }, 0.000);
+        tl.fromTo("#p2-b", { x: 220, opacity: 0, scale: 1, y: 0 }, { scale: 1, y: 0, x: 0, opacity: 1, rotation: 0, duration: 0.45, ease: "power3.out" }, 1.690);
+        tl.fromTo("#p2-bl > div", { y: 20, opacity: 0 }, { y: 0, x: 0, scale: 1, opacity: 1, duration: 0.35, ease: "back.out(2.6)", stagger: 0.22 }, 1.990);
         tl.to("#p2-a", { opacity: 0.35, scale: 0.95, duration: 0.3 }, 1.833);
         tl.to("#p2-b", { scale: 1.05, duration: 0.3, ease: "back.out(2)" }, 2.233);
+        tl.fromTo("#p2-fl", { opacity: 0.16 }, { opacity: 0, duration: 0.2, ease: "power2.out" }, 0);
 
         window.__timelines["p2"] = tl;
       </script>

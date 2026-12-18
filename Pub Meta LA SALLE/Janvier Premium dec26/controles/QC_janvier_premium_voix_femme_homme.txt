@@ -1,104 +1,104 @@
 == LA_SALLE_Janvier_reel_voix_Plus_d_excuses_Femme_9x16.mp4
   OK  Format 1080×1920, H.264 High, yuv420p, 30 i/s
   OK  Durée 28.900 s (attendu 28.8667)
-  OK  Poids 13.6 Mo (≤ 40)
+  OK  Poids 16.8 Mo (≤ 40)
   OK  faststart (moov avant mdat)
   OK  Audio AAC 48000 Hz, 2 canaux
-  OK  Sonie -14.0 LUFS (−14 ± 0,5)
-  OK  Crête vraie -2.2 dBTP (≤ −1,5)
-  OK  Aperçu = rendu décodé (SSIM 0.981, 0.983, 0.983, 0.980, 0.984, 0.982, 0.984, 0.984, 0.984 ≥ 0,97)
-  OK  check HyperFrames passé, contraste AA 80/80 (reel-voix-janvier-femme)
+  OK  Sonie -14.1 LUFS (−14 ± 0,5)
+  OK  Crête vraie -2.0 dBTP (≤ −1,5)
+  OK  Aperçu = rendu décodé (SSIM 0.981, 0.982, 0.983, 0.980, 0.982, 0.981, 0.983, 0.983, 0.984 ≥ 0,97)
+  OK  check HyperFrames passé, contraste AA 73/73 (reel-voix-janvier-femme)
   OK  Sous-titres présents
   OK  Aucun mot interdit ni tutoiement
 
 == LA_SALLE_Janvier_reel_voix_Plus_d_excuses_Femme_sans_musique_9x16.mp4
   OK  Format 1080×1920, H.264 High, yuv420p, 30 i/s
   OK  Durée 28.900 s (attendu 28.8667)
-  OK  Poids 13.4 Mo (≤ 40)
+  OK  Poids 16.7 Mo (≤ 40)
   OK  faststart (moov avant mdat)
   OK  Audio AAC 48000 Hz, 2 canaux
   OK  Sonie -14.1 LUFS (−14 ± 0,5)
   OK  Crête vraie -2.2 dBTP (≤ −1,5)
-  OK  Aperçu = rendu décodé (SSIM 0.981, 0.983, 0.983, 0.980, 0.984, 0.982, 0.984, 0.984, 0.984 ≥ 0,97)
-  OK  check HyperFrames passé, contraste AA 80/80 (reel-voix-janvier-femme)
+  OK  Aperçu = rendu décodé (SSIM 0.981, 0.982, 0.983, 0.980, 0.982, 0.981, 0.983, 0.983, 0.984 ≥ 0,97)
+  OK  check HyperFrames passé, contraste AA 73/73 (reel-voix-janvier-femme)
   OK  Sous-titres présents
   OK  Aucun mot interdit ni tutoiement
 
 == LA_SALLE_Janvier_reel_voix_Plus_d_excuses_Homme_9x16.mp4
   OK  Format 1080×1920, H.264 High, yuv420p, 30 i/s
   OK  Durée 27.333 s (attendu 27.3333)
-  OK  Poids 13.0 Mo (≤ 40)
+  OK  Poids 16.4 Mo (≤ 40)
   OK  faststart (moov avant mdat)
   OK  Audio AAC 48000 Hz, 2 canaux
   OK  Sonie -14.1 LUFS (−14 ± 0,5)
-  OK  Crête vraie -2.1 dBTP (≤ −1,5)
-  OK  Aperçu = rendu décodé (SSIM 0.981, 0.983, 0.983, 0.980, 0.984, 0.982, 0.984, 0.984, 0.984 ≥ 0,97)
-  OK  check HyperFrames passé, contraste AA 80/80 (reel-voix-janvier-homme)
+  OK  Crête vraie -2.0 dBTP (≤ −1,5)
+  OK  Aperçu = rendu décodé (SSIM 0.981, 0.982, 0.983, 0.980, 0.982, 0.981, 0.983, 0.983, 0.984 ≥ 0,97)
+  OK  check HyperFrames passé, contraste AA 68/68 (reel-voix-janvier-homme)
   OK  Sous-titres présents
   OK  Aucun mot interdit ni tutoiement
 
 == LA_SALLE_Janvier_reel_voix_Plus_d_excuses_Homme_sans_musique_9x16.mp4
   OK  Format 1080×1920, H.264 High, yuv420p, 30 i/s
   OK  Durée 27.333 s (attendu 27.3333)
-  OK  Poids 12.9 Mo (≤ 40)
+  OK  Poids 16.3 Mo (≤ 40)
   OK  faststart (moov avant mdat)
   OK  Audio AAC 48000 Hz, 2 canaux
   OK  Sonie -14.1 LUFS (−14 ± 0,5)
   OK  Crête vraie -2.2 dBTP (≤ −1,5)
-  OK  Aperçu = rendu décodé (SSIM 0.981, 0.983, 0.983, 0.980, 0.984, 0.982, 0.984, 0.984, 0.984 ≥ 0,97)
-  OK  check HyperFrames passé, contraste AA 80/80 (reel-voix-janvier-homme)
+  OK  Aperçu = rendu décodé (SSIM 0.981, 0.982, 0.983, 0.980, 0.982, 0.981, 0.983, 0.983, 0.984 ≥ 0,97)
+  OK  check HyperFrames passé, contraste AA 68/68 (reel-voix-janvier-homme)
   OK  Sous-titres présents
   OK  Aucun mot interdit ni tutoiement
 
 == LA_SALLE_Janvier_reel_voix_Option_Premium_Femme_9x16.mp4
   OK  Format 1080×1920, H.264 High, yuv420p, 30 i/s
   OK  Durée 31.467 s (attendu 31.4667)
-  OK  Poids 15.2 Mo (≤ 40)
+  OK  Poids 18.7 Mo (≤ 40)
   OK  faststart (moov avant mdat)
   OK  Audio AAC 48000 Hz, 2 canaux
   OK  Sonie -14.1 LUFS (−14 ± 0,5)
   OK  Crête vraie -2.2 dBTP (≤ −1,5)
-  OK  Aperçu = rendu décodé (SSIM 0.987, 0.979, 0.979, 0.984, 0.979, 0.981, 0.984, 0.988 ≥ 0,97, hors scène vidéo de posing)
-  OK  check HyperFrames passé, contraste non mesuré (reel-voix-premium-femme)
+  OK  Aperçu = rendu décodé (SSIM 0.987, 0.979, 0.979, 0.981, 0.978, 0.980, 0.984, 0.988 ≥ 0,97, hors scène vidéo de posing)
+  OK  check HyperFrames passé, contraste AA 46/46 (reel-voix-premium-femme)
   OK  Sous-titres présents
   OK  Aucun mot interdit ni tutoiement
 
 == LA_SALLE_Janvier_reel_voix_Option_Premium_Femme_sans_musique_9x16.mp4
   OK  Format 1080×1920, H.264 High, yuv420p, 30 i/s
   OK  Durée 31.467 s (attendu 31.4667)
-  OK  Poids 15.1 Mo (≤ 40)
+  OK  Poids 18.5 Mo (≤ 40)
   OK  faststart (moov avant mdat)
   OK  Audio AAC 48000 Hz, 2 canaux
   OK  Sonie -14.1 LUFS (−14 ± 0,5)
   OK  Crête vraie -2.2 dBTP (≤ −1,5)
-  OK  Aperçu = rendu décodé (SSIM 0.987, 0.979, 0.979, 0.984, 0.979, 0.981, 0.984, 0.988 ≥ 0,97, hors scène vidéo de posing)
-  OK  check HyperFrames passé, contraste non mesuré (reel-voix-premium-femme)
+  OK  Aperçu = rendu décodé (SSIM 0.987, 0.979, 0.979, 0.981, 0.978, 0.980, 0.984, 0.988 ≥ 0,97, hors scène vidéo de posing)
+  OK  check HyperFrames passé, contraste AA 46/46 (reel-voix-premium-femme)
   OK  Sous-titres présents
   OK  Aucun mot interdit ni tutoiement
 
 == LA_SALLE_Janvier_reel_voix_Option_Premium_Homme_9x16.mp4
   OK  Format 1080×1920, H.264 High, yuv420p, 30 i/s
   OK  Durée 31.067 s (attendu 31.0667)
-  OK  Poids 15.1 Mo (≤ 40)
+  OK  Poids 18.6 Mo (≤ 40)
   OK  faststart (moov avant mdat)
   OK  Audio AAC 48000 Hz, 2 canaux
   OK  Sonie -14.1 LUFS (−14 ± 0,5)
-  OK  Crête vraie -1.9 dBTP (≤ −1,5)
-  OK  Aperçu = rendu décodé (SSIM 0.986, 0.979, 0.980, 0.984, 0.980, 0.981, 0.984, 0.988 ≥ 0,97, hors scène vidéo de posing)
-  OK  check HyperFrames passé, contraste non mesuré (reel-voix-premium-homme)
+  OK  Crête vraie -2.1 dBTP (≤ −1,5)
+  OK  Aperçu = rendu décodé (SSIM 0.986, 0.978, 0.980, 0.981, 0.979, 0.975, 0.984, 0.988 ≥ 0,97, hors scène vidéo de posing)
+  OK  check HyperFrames passé, contraste AA 34/34 (reel-voix-premium-homme)
   OK  Sous-titres présents
   OK  Aucun mot interdit ni tutoiement
 
 == LA_SALLE_Janvier_reel_voix_Option_Premium_Homme_sans_musique_9x16.mp4
   OK  Format 1080×1920, H.264 High, yuv420p, 30 i/s
   OK  Durée 31.067 s (attendu 31.0667)
-  OK  Poids 15.0 Mo (≤ 40)
+  OK  Poids 18.4 Mo (≤ 40)
   OK  faststart (moov avant mdat)
   OK  Audio AAC 48000 Hz, 2 canaux
-  OK  Sonie -14.0 LUFS (−14 ± 0,5)
+  OK  Sonie -14.1 LUFS (−14 ± 0,5)
   OK  Crête vraie -2.3 dBTP (≤ −1,5)
-  OK  Aperçu = rendu décodé (SSIM 0.986, 0.979, 0.980, 0.984, 0.980, 0.981, 0.984, 0.988 ≥ 0,97, hors scène vidéo de posing)
-  OK  check HyperFrames passé, contraste non mesuré (reel-voix-premium-homme)
+  OK  Aperçu = rendu décodé (SSIM 0.986, 0.978, 0.980, 0.981, 0.979, 0.975, 0.984, 0.988 ≥ 0,97, hors scène vidéo de posing)
+  OK  check HyperFrames passé, contraste AA 34/34 (reel-voix-premium-homme)
   OK  Sous-titres présents
   OK  Aucun mot interdit ni tutoiement
 

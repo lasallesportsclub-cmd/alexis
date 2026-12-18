@@ -39,11 +39,12 @@
 .fr .etiq { font-family: "DM Sans", sans-serif; font-weight: 500; font-size: 28px; letter-spacing: .14em; text-transform: uppercase; color: #B8A07E; white-space: nowrap; line-height: 1; }
 .fr .puce { display: inline-flex; align-items: center; gap: 12px; padding: 14px 28px; border-radius: 999px; background: rgba(244,241,236,.12); font-family: "DM Sans", sans-serif; font-weight: 700; font-size: 32px; color: #F4F1EC; white-space: nowrap; line-height: 1; }
 .fr .puce.or { background: #B8A07E; color: #0D0D0D; }
-.fr .st { font-family: "DM Sans", sans-serif; font-weight: 700; font-size: 64px; line-height: 1.24; letter-spacing: -.015em; }
-.fr .st .w { display: inline-block; color: rgba(244,241,236,.42); }
+.fr .st { font-family: "Barlow Condensed", sans-serif; font-weight: 800; text-transform: uppercase; line-height: 1.05; letter-spacing: .01em; color: #F4F1EC; }
+.fr .st .w { display: inline-block; color: #F4F1EC; }
+.fr .st .pill { display: inline-block; background: #B8A07E; color: #0D0D0D; padding: .03em .14em 0; border-radius: .12em; }
 .fr .bande { overflow: hidden; -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 50%); mask-image: linear-gradient(180deg, transparent 0%, #000 50%); }
 .fr .bande img { display: block; width: 100%; height: 100%; object-fit: cover; opacity: .5; }
-.fr .st .w.g { color: rgba(184,160,126,.6); }
+.fr .st .w.g { color: #F4F1EC; }
 .fr .coche { width: 46px; height: 46px; border-radius: 12px; border: 4px solid rgba(244,241,236,.5); flex: none; }
 .fr .ok { width: 64px; height: 64px; border-radius: 50%; background: #B8A07E; position: relative; flex: none; }
 .fr .ok::after { content: ""; position: absolute; left: 20px; top: 12px; width: 16px; height: 30px; border: solid #0D0D0D; border-width: 0 8px 8px 0; transform: rotate(45deg); }
@@ -57,7 +58,7 @@
       <div id="p8-root" data-composition-id="p8" data-width="1080" data-height="1920" data-duration="6.9667">
         <div id="p8-scene" class="fr clip" data-start="0" data-duration="6.9667" data-track-index="0" style="width:1080px;height:1920px">
 <div id="p8-c0" class="a" style="inset:0">
-<div class="a st" style="left:80px;top:290px;width:920px;font-size:64px"><span id="p8-w0" class="w">Alors :</span> <span id="p8-w1" class="w">team</span> <span id="p8-w2" class="w">posing,</span> <span id="p8-w3" class="w">team</span> <span id="p8-w4" class="w">fontaine</span> <span id="p8-w5" class="w">ou</span> <span id="p8-w6" class="w">team</span> <span id="p8-w7" class="w">balance ?</span> <span id="p8-w8" class="w">Dites-le</span> <span id="p8-w9" class="w">en</span> <span id="p8-w10" class="w g">commentaire.</span></div>
+<div class="a st" style="left:80px;top:290px;width:920px;font-size:76px"><span id="p8-w0" class="w">Alors :</span> <span id="p8-w1" class="w">team</span> <span id="p8-w2" class="w">posing,</span> <span id="p8-w3" class="w">team</span> <span id="p8-w4" class="w">fontaine</span> <span id="p8-w5" class="w">ou</span> <span id="p8-w6" class="w">team</span> <span id="p8-w7" class="w">balance ?</span> <span id="p8-w8" class="w">Dites-le</span> <span id="p8-w9" class="w">en</span> <span id="p8-w10" class="w g"><span class="pill">commentaire</span><span>.</span></span></div>
 
 <div id="p8-bd" class="a bande" style="left:0;top:1260px;width:1080px;height:660px"><img id="p8-bdi" src="assets/img/photo-cardio.jpg" alt="" style="object-position:50% 30%"></div>
 <div id="p8-s" class="carte" style="left:70px;top:590px;width:940px;padding:42px 50px 46px">
@@ -67,33 +68,38 @@
 <div id="p8-cta" class="a" style="left:0;width:1080px;top:1010px;display:flex;justify-content:center"><span class="puce or" style="font-size:38px;padding:20px 38px">À activer à l’accueil</span></div>
 <p id="p8-mention" class="a mention" style="left:108px;top:1104px;width:864px;padding:18px 28px;font-size:31px;text-align:center">Option en plus de l’abonnement&nbsp;: 2&nbsp;€ TTC/sem., soit 8&nbsp;€ toutes les 4&nbsp;sem. Sans engagement sur l’option.</p>
 </div>
+<div id="p8-fl" class="a" style="inset:0;background:#F4F1EC;opacity:0"></div>
         </div>
       </div>
       <script>
         const tl = gsap.timeline({ paused: true });
-        tl.to("#p8-w0", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 0.106);
-        tl.to("#p8-w1", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 0.632);
-        tl.to("#p8-w2", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 0.895);
-        tl.to("#p8-w3", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 1.487);
-        tl.to("#p8-w4", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 1.750);
-        tl.to("#p8-w5", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 2.276);
-        tl.to("#p8-w6", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 2.408);
-        tl.to("#p8-w7", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 2.671);
-        tl.to("#p8-w8", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 3.329);
-        tl.to("#p8-w9", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 3.789);
-        tl.to("#p8-w10", { color: "#B8A07E", duration: 0.08, ease: "none" }, 3.920);
-        tl.fromTo("#p8-w10", { scale: 1.16 }, { scale: 1, duration: 0.4, ease: "back.out(2)", transformOrigin: "50% 70%", immediateRender: false }, 3.920);
+        tl.fromTo("#p8-w0", { opacity: 0, scale: 0.35, y: 36 }, { opacity: 1, scale: 1, y: 0, duration: 0.26, ease: "back.out(2.8)", transformOrigin: "50% 85%" }, 0.106);
+        tl.fromTo("#p8-w1", { opacity: 0, scale: 0.35, y: 36 }, { opacity: 1, scale: 1, y: 0, duration: 0.26, ease: "back.out(2.8)", transformOrigin: "50% 85%" }, 0.632);
+        tl.fromTo("#p8-w2", { opacity: 0, scale: 0.35, y: 36 }, { opacity: 1, scale: 1, y: 0, duration: 0.26, ease: "back.out(2.8)", transformOrigin: "50% 85%" }, 0.895);
+        tl.fromTo("#p8-w3", { opacity: 0, scale: 0.35, y: 36 }, { opacity: 1, scale: 1, y: 0, duration: 0.26, ease: "back.out(2.8)", transformOrigin: "50% 85%" }, 1.487);
+        tl.fromTo("#p8-w4", { opacity: 0, scale: 0.35, y: 36 }, { opacity: 1, scale: 1, y: 0, duration: 0.26, ease: "back.out(2.8)", transformOrigin: "50% 85%" }, 1.750);
+        tl.fromTo("#p8-w5", { opacity: 0, scale: 0.35, y: 36 }, { opacity: 1, scale: 1, y: 0, duration: 0.26, ease: "back.out(2.8)", transformOrigin: "50% 85%" }, 2.276);
+        tl.fromTo("#p8-w6", { opacity: 0, scale: 0.35, y: 36 }, { opacity: 1, scale: 1, y: 0, duration: 0.26, ease: "back.out(2.8)", transformOrigin: "50% 85%" }, 2.408);
+        tl.fromTo("#p8-w7", { opacity: 0, scale: 0.35, y: 36 }, { opacity: 1, scale: 1, y: 0, duration: 0.26, ease: "back.out(2.8)", transformOrigin: "50% 85%" }, 2.671);
+        tl.fromTo("#p8-w8", { opacity: 0, scale: 0.35, y: 36 }, { opacity: 1, scale: 1, y: 0, duration: 0.26, ease: "back.out(2.8)", transformOrigin: "50% 85%" }, 3.329);
+        tl.fromTo("#p8-w9", { opacity: 0, scale: 0.35, y: 36 }, { opacity: 1, scale: 1, y: 0, duration: 0.26, ease: "back.out(2.8)", transformOrigin: "50% 85%" }, 3.789);
+        tl.fromTo("#p8-w10", { opacity: 0, scale: 2.1, rotation: -7 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.34, ease: "power4.out", transformOrigin: "50% 60%" }, 3.920);
+        tl.fromTo("#p8-c0", { scale: 1.045 }, { scale: 1, duration: 0.32, ease: "power2.out", transformOrigin: "50% 40%", immediateRender: false }, 3.970);
         tl.fromTo("#p8-bdi", { scale: 1.0 }, { scale: 1.08, duration: 6.967, ease: "none", transformOrigin: "50% 40%" }, 0);
         tl.fromTo("#p8-bd", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power1.out" }, 0);
-        tl.fromTo("#p8-s", { scale: 0.8, y: 90, opacity: 0 }, { scale: 1, y: 0, x: 0, opacity: 1, rotation: 0, duration: 0.5, ease: "back.out(1.7)" }, 0.000);
-        tl.fromTo("#p8-cta", { scale: 0.8, y: 90, opacity: 0 }, { scale: 1, y: 0, x: 0, opacity: 1, rotation: 0, duration: 0.5, ease: "back.out(1.7)" }, 0.600);
-        tl.from("#p8-mention", { clipPath: "inset(100% 0% 0% 0%)", duration: 0.5, ease: "power2.out" }, 0.8);
-        tl.to("#p8-o0", { borderColor: "#B8A07E", scale: 1.03, duration: 0.12 }, 0.306);
-        tl.to("#p8-o0", { borderColor: "rgba(244,241,236,0.2)", scale: 1, duration: 0.2 }, 0.706);
-        tl.to("#p8-o1", { borderColor: "#B8A07E", scale: 1.03, duration: 0.12 }, 0.756);
-        tl.to("#p8-o1", { borderColor: "rgba(244,241,236,0.2)", scale: 1, duration: 0.2 }, 1.156);
-        tl.to("#p8-o2", { borderColor: "#B8A07E", scale: 1.03, duration: 0.12 }, 1.206);
-        tl.to("#p8-o2", { borderColor: "rgba(244,241,236,0.2)", scale: 1, duration: 0.2 }, 1.606);
+        tl.fromTo("#p8-s", { scale: 0.6, y: 140, opacity: 0 }, { scale: 1, y: 0, x: 0, opacity: 1, rotation: 0, duration: 0.45, ease: "back.out(2.3)" }, 0.000);
+        tl.fromTo("#p8-cta", { scale: 0.6, y: 140, opacity: 0 }, { scale: 1, y: 0, x: 0, opacity: 1, rotation: 0, duration: 0.45, ease: "back.out(2.3)" }, 3.279);
+        tl.fromTo("#p8-mention", { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.5, ease: "power2.out" }, 3.579);
+        tl.fromTo("#p8-o0", { scale: 0.5, opacity: 0 }, { y: 0, x: 0, scale: 1, opacity: 1, duration: 0.36, ease: "back.out(2.8)" }, 0.795);
+        tl.to("#p8-o0", { borderColor: "#B8A07E", duration: 0.12 }, 0.895);
+        tl.to("#p8-o0", { borderColor: "rgba(244,241,236,0.2)", duration: 0.25 }, 1.545);
+        tl.fromTo("#p8-o1", { scale: 0.5, opacity: 0 }, { y: 0, x: 0, scale: 1, opacity: 1, duration: 0.36, ease: "back.out(2.8)" }, 1.650);
+        tl.to("#p8-o1", { borderColor: "#B8A07E", duration: 0.12 }, 1.750);
+        tl.to("#p8-o1", { borderColor: "rgba(244,241,236,0.2)", duration: 0.25 }, 2.400);
+        tl.fromTo("#p8-o2", { scale: 0.5, opacity: 0 }, { y: 0, x: 0, scale: 1, opacity: 1, duration: 0.36, ease: "back.out(2.8)" }, 2.571);
+        tl.to("#p8-o2", { borderColor: "#B8A07E", duration: 0.12 }, 2.671);
+        tl.to("#p8-o2", { borderColor: "rgba(244,241,236,0.2)", duration: 0.25 }, 3.321);
+        tl.fromTo("#p8-fl", { opacity: 0.16 }, { opacity: 0, duration: 0.2, ease: "power2.out" }, 0);
 
         window.__timelines["p8"] = tl;
       </script>

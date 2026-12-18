@@ -135,6 +135,8 @@ def mixer(cle, mt, voix, avec_musique=True):
         r = mt["repliques"][i]
         for k, dt in enumerate(bv.instants_sup(s["id"], r["debut"] - s["debut"], r["duree"])):
             m.poser(fx, s["debut"] + dt, pop(1050 + 90 * k), 0.18, -0.2 * (-1) ** k)
+        for dt in bv.frappes(s["id"], r["debut"] - s["debut"], r["duree"]):   # mots-clés qui claquent à l'image
+            m.poser(fx, s["debut"] + dt + 0.03, m.impact(0.55), 0.13)
     m.poser(fx, 0.0, m.impact(0.6), 0.3)
     dern = mt["scenes"][-1]["debut"]
     m.poser(fx, dern + 0.05, pincee(84, 0.6), 0.25)
