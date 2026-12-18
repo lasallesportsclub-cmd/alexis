@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="fr">
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template id="j1-template">
+      <style>
+@font-face { font-family: "Barlow Condensed"; font-weight: 800; font-style: normal; font-display: block; src: url("assets/fonts/barlow-condensed-latin-800-normal.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 800; font-style: italic; font-display: block; src: url("assets/fonts/barlow-condensed-latin-800-italic.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 900; font-style: normal; font-display: block; src: url("assets/fonts/barlow-condensed-latin-900-normal.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 900; font-style: italic; font-display: block; src: url("assets/fonts/barlow-condensed-latin-900-italic.woff2") format("woff2"); }
+@font-face { font-family: "DM Sans"; font-weight: 500; font-style: normal; font-display: block; src: url("assets/fonts/dm-sans-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "DM Sans"; font-weight: 700; font-style: normal; font-display: block; src: url("assets/fonts/dm-sans-latin-700-normal.woff2") format("woff2"); }
+
+.fr { position: absolute; inset: 0; overflow: hidden; color: #F4F1EC; font-family: "Barlow Condensed", sans-serif; font-kerning: normal; }
+.fr * { margin: 0; padding: 0; box-sizing: border-box; }
+.fr .a { position: absolute; }
+.fr .m { position: absolute; overflow: hidden; }
+.fr .kick { font-family: "DM Sans", sans-serif; font-weight: 500; font-size: 34px; letter-spacing: .16em; text-transform: uppercase; color: #B8A07E; white-space: nowrap; line-height: 1; }
+.fr .t9 { font-weight: 900; text-transform: uppercase; line-height: .88; letter-spacing: -.005em; white-space: nowrap; }
+.fr .t8 { font-weight: 800; text-transform: uppercase; line-height: 1; white-space: nowrap; }
+.fr .it { font-style: italic; }
+.fr .or { color: #B8A07E; }
+.fr .corps { font-family: "DM Sans", sans-serif; font-weight: 500; line-height: 1.3; color: #F4F1EC; letter-spacing: -.01em; }
+.fr .num { font-variant-numeric: tabular-nums; }
+.fr .mention { background: #222222; color: #F4F1EC; font-family: "DM Sans", sans-serif; font-weight: 500; letter-spacing: -.01em; line-height: 1.18; }
+.fr .filet { background: #B8A07E; }
+.fr .ql { display: inline-block; position: relative; }
+.fr .ql .barre { position: absolute; left: -12px; right: -12px; top: 40%; height: 16px; background: #B8A07E; transform-origin: left center; }
+.fr .rep { background: #0D0D0D; }
+.fr .photo { overflow: hidden; background: #222222; }
+.fr .photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.fr .vign { background: #222222; overflow: hidden; border: 3px solid rgba(244,241,236,.18); }
+.fr .vign .lib { position: absolute; left: 0; right: 0; bottom: 0; height: 52px; background: #0D0D0D; font-weight: 800; font-size: 32px; text-transform: uppercase; letter-spacing: .03em; line-height: 52px; text-align: center; white-space: nowrap; }
+.fr .plus { position: relative; flex: none; }
+.fr .plus i { position: absolute; background: #B8A07E; }
+
+.fr .carte { position: absolute; background: rgba(30,30,30,.82); border: 2px solid rgba(244,241,236,.14); border-radius: 44px; overflow: hidden; }
+.fr .carte.or { border-color: #B8A07E; }
+.fr .etiq { font-family: "DM Sans", sans-serif; font-weight: 500; font-size: 28px; letter-spacing: .14em; text-transform: uppercase; color: #B8A07E; white-space: nowrap; line-height: 1; }
+.fr .puce { display: inline-flex; align-items: center; gap: 12px; padding: 14px 28px; border-radius: 999px; background: rgba(244,241,236,.12); font-family: "DM Sans", sans-serif; font-weight: 700; font-size: 32px; color: #F4F1EC; white-space: nowrap; line-height: 1; }
+.fr .puce.or { background: #B8A07E; color: #0D0D0D; }
+.fr .st { font-family: "DM Sans", sans-serif; font-weight: 700; font-size: 64px; line-height: 1.24; letter-spacing: -.015em; }
+.fr .st .w { display: inline-block; color: rgba(244,241,236,.42); }
+.fr .bande { overflow: hidden; -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 50%); mask-image: linear-gradient(180deg, transparent 0%, #000 50%); }
+.fr .bande img { display: block; width: 100%; height: 100%; object-fit: cover; opacity: .5; }
+.fr .st .w.g { color: rgba(184,160,126,.6); }
+.fr .coche { width: 46px; height: 46px; border-radius: 12px; border: 4px solid rgba(244,241,236,.5); flex: none; }
+.fr .ok { width: 64px; height: 64px; border-radius: 50%; background: #B8A07E; position: relative; flex: none; }
+.fr .ok::after { content: ""; position: absolute; left: 20px; top: 12px; width: 16px; height: 30px; border: solid #0D0D0D; border-width: 0 8px 8px 0; transform: rotate(45deg); }
+.fr .photo-r { border-radius: 44px; overflow: hidden; background: #222; }
+.fr .photo-r img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.fr .barre-fond { height: 18px; border-radius: 9px; background: rgba(244,241,236,.14); overflow: hidden; }
+.fr .barre-or { height: 100%; width: 100%; background: #B8A07E; transform-origin: left center; }
+
+        #j1-root { position: absolute; inset: 0; }
+      </style>
+      <div id="j1-root" data-composition-id="j1" data-width="1080" data-height="1920" data-duration="2.3">
+        <div id="j1-scene" class="fr clip" data-start="0" data-duration="2.3" data-track-index="0" style="width:1080px;height:1920px">
+<div id="j1-c0" class="a" style="inset:0">
+<div class="a st" style="left:80px;top:290px;width:920px;font-size:64px"><span id="j1-w0" class="w">Vous</span> <span id="j1-w1" class="w">aviez</span> <span id="j1-w2" class="w">dit :</span> <span id="j1-w3" class="w">« En</span> <span id="j1-w4" class="w g">janvier,</span> <span id="j1-w5" class="w">je</span> <span id="j1-w6" class="w">m’y</span> <span id="j1-w7" class="w">remets » ?</span></div>
+
+<div id="j1-ph" class="a photo-r" style="left:450px;top:800px;width:580px;height:800px;transform:rotate(4deg)"><img src="assets/img/photo-halteres.jpg" alt=""></div>
+<div id="j1-cal" class="carte"  style="left:70px;top:640px;width:620px;padding:48px 52px 50px">
+  <div style="display:flex;justify-content:space-between"><span class="etiq">Janvier 2027</span><span class="etiq" style="color:rgba(244,241,236,.6)">Rappel</span></div>
+  <div class="t9" style="font-size:150px;margin-top:34px">Lundi 4</div>
+  <div style="display:flex;align-items:center;gap:24px;margin-top:40px"><div id="j1-coche" class="coche"></div><span class="corps" style="font-size:44px">Reprendre le sport</span></div>
+  <p class="corps" style="font-size:32px;margin-top:22px;color:rgba(244,241,236,.6)">07:00 · tous les lundis</p>
+</div>
+</div>
+        </div>
+      </div>
+      <script>
+        const tl = gsap.timeline({ paused: true });
+        tl.to("#j1-w0", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 0.150);
+        tl.to("#j1-w1", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 0.336);
+        tl.to("#j1-w2", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 0.568);
+        tl.to("#j1-w3", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 0.847);
+        tl.to("#j1-w4", { color: "#B8A07E", duration: 0.08, ease: "none" }, 0.939);
+        tl.fromTo("#j1-w4", { scale: 1.16 }, { scale: 1, duration: 0.4, ease: "back.out(2)", transformOrigin: "50% 70%", immediateRender: false }, 0.939);
+        tl.to("#j1-w5", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 1.404);
+        tl.to("#j1-w6", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 1.497);
+        tl.to("#j1-w7", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 1.590);
+        tl.to("#j1-cal", { y: -12, duration: 1.800, ease: "sine.inOut" }, 0.500);
+        tl.fromTo("#j1-ph", { rotation: 4 }, { rotation: 2, duration: 2.300, ease: "none" }, 0);
+        tl.to("#j1-coche", { borderColor: "#B8A07E", duration: 0.15, repeat: 3, yoyo: true }, 1.159);
+
+        window.__timelines["j1"] = tl;
+      </script>
+    </template>
+  </body>
+</html>

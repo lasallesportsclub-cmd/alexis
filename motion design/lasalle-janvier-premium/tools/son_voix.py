@@ -11,7 +11,8 @@ Pour chaque vidéo :
 Sorties : _communs/mix_<vidéo>.wav (avec musique) et _communs/voixseule_<vidéo>.wav (voix et bruitages, pour poser
 une musique de la Sound Collection dans Instagram).
 
-Usage : python3 tools/son_voix.py janvier|premium [--voix DOSSIER]
+Usage : python3 tools/son_voix.py janvier|premium [--voix DOSSIER] [--version NOM]
+        (avec --version, les fichiers portent le suffixe _NOM : une version par voix, par ex. nika ou algenib)
 """
 import importlib.util
 import json
@@ -190,15 +191,17 @@ def mastering(x, cible=-14.0, plafond=-2.4):
 def main():
     cle = sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith("-") else "janvier"
     dossier = os.path.expanduser(sys.argv[sys.argv.index("--voix") + 1] if "--voix" in sys.argv else "~/voix-janvier/kk")
+    version = sys.argv[sys.argv.index("--version") + 1] if "--version" in sys.argv else ""
+    suffixe = f"_{version}" if version else ""
     mt, voix = minutage(cle, dossier)
     communs = os.path.join(ICI, "..", "_communs")
     os.makedirs(communs, exist_ok=True)
     mt["voix"] = os.path.basename(os.path.normpath(dossier))
-    json.dump(mt, open(os.path.join(communs, f"minutage_{cle}.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+    json.dump(mt, open(os.path.join(communs, f"minutage_{cle}{suffixe}.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     mesure = pyln.Meter(SR)
     for nom, avec in (("mix", True), ("voixseule", False)):
         x = mastering(mixer(cle, mt, voix, avec))
-        sortie = os.path.join(communs, f"{nom}_{cle}.wav")
+        sortie = os.path.join(communs, f"{nom}_{cle}{suffixe}.wav")
         sf.write(sortie, x.T, SR, subtype="PCM_24")
         print(f"{os.path.normpath(sortie)} : {x.shape[1] / SR:.2f} s · {mesure.integrated_loudness(x.T):.1f} LUFS · "
               f"crête vraie {m.crete_vraie(x):.2f} dBTP")

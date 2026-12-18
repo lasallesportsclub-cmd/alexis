@@ -59,6 +59,23 @@ widgets (verre sombre, accents or), chiffres qui défilent, question finale pour
     L-carnitine ») : à confirmer, et à reporter dans le skill si c'est la nouvelle règle. La version texte (sans voix)
     parle toujours des saveurs.
 
+## Voix Google AI Studio (18/12/2026)
+
+Voix générées gratuitement dans Google AI Studio (modèle Gemini 3.8 Flash TTS, offre gratuite, compte LaSalle SportsClub,
+aucune clé payante ni moyen de paiement reliés), une prise par vidéo, découpée en répliques par
+`tools/decoupe_voix.py` :
+- voix de femme chaleureuse : **Nika** (« Warm and approachable »), consigne de ton : voix off publicitaire souriante ;
+- voix d'homme plus brute : **Algenib** (« Gravelly, lower pitch »), consigne : grave, un peu rauque, énergie de coach.
+Quatre vidéos : `…_Plus_d_excuses_Femme`, `…_Plus_d_excuses_Homme`, `…_Option_Premium_Femme`, `…_Option_Premium_Homme`
+(et leurs versions sans musique). Contrôles : `controles/QC_janvier_premium_voix_femme_homme.txt`.
+
+17. ⚠ **Droits des voix** : selon les conditions de l'API Gemini, Google ne revendique pas la propriété du contenu
+    généré et l'utilisateur est responsable de son usage ; elles ne prévoient aucune règle propre à la publicité. Rien
+    n'interdit donc l'usage dans une pub, mais ce n'est pas une licence commerciale écrite noir sur blanc comme chez
+    ElevenLabs en payant. À garder en tête.
+18. ⚠ **Écoute** : vérifier la prononciation (« L-carnitine », « 3D », « Premium ») et le découpage des répliques
+    (sous-titres calés sur la voix).
+
 ## Premier essai de voix off (demande du 16/12/2026, 20 h 57)
 
 Essais livrés avec la voix française gratuite de Kokoro (ff_siwis, voix féminine, licence Apache-2.0 : usage commercial

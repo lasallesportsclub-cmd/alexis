@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="fr">
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template id="p4-template">
+      <style>
+@font-face { font-family: "Barlow Condensed"; font-weight: 800; font-style: normal; font-display: block; src: url("assets/fonts/barlow-condensed-latin-800-normal.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 800; font-style: italic; font-display: block; src: url("assets/fonts/barlow-condensed-latin-800-italic.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 900; font-style: normal; font-display: block; src: url("assets/fonts/barlow-condensed-latin-900-normal.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 900; font-style: italic; font-display: block; src: url("assets/fonts/barlow-condensed-latin-900-italic.woff2") format("woff2"); }
+@font-face { font-family: "DM Sans"; font-weight: 500; font-style: normal; font-display: block; src: url("assets/fonts/dm-sans-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "DM Sans"; font-weight: 700; font-style: normal; font-display: block; src: url("assets/fonts/dm-sans-latin-700-normal.woff2") format("woff2"); }
+
+.fr { position: absolute; inset: 0; overflow: hidden; color: #F4F1EC; font-family: "Barlow Condensed", sans-serif; font-kerning: normal; }
+.fr * { margin: 0; padding: 0; box-sizing: border-box; }
+.fr .a { position: absolute; }
+.fr .m { position: absolute; overflow: hidden; }
+.fr .kick { font-family: "DM Sans", sans-serif; font-weight: 500; font-size: 34px; letter-spacing: .16em; text-transform: uppercase; color: #B8A07E; white-space: nowrap; line-height: 1; }
+.fr .t9 { font-weight: 900; text-transform: uppercase; line-height: .88; letter-spacing: -.005em; white-space: nowrap; }
+.fr .t8 { font-weight: 800; text-transform: uppercase; line-height: 1; white-space: nowrap; }
+.fr .it { font-style: italic; }
+.fr .or { color: #B8A07E; }
+.fr .corps { font-family: "DM Sans", sans-serif; font-weight: 500; line-height: 1.3; color: #F4F1EC; letter-spacing: -.01em; }
+.fr .num { font-variant-numeric: tabular-nums; }
+.fr .mention { background: #222222; color: #F4F1EC; font-family: "DM Sans", sans-serif; font-weight: 500; letter-spacing: -.01em; line-height: 1.18; }
+.fr .filet { background: #B8A07E; }
+.fr .ql { display: inline-block; position: relative; }
+.fr .ql .barre { position: absolute; left: -12px; right: -12px; top: 40%; height: 16px; background: #B8A07E; transform-origin: left center; }
+.fr .rep { background: #0D0D0D; }
+.fr .photo { overflow: hidden; background: #222222; }
+.fr .photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.fr .vign { background: #222222; overflow: hidden; border: 3px solid rgba(244,241,236,.18); }
+.fr .vign .lib { position: absolute; left: 0; right: 0; bottom: 0; height: 52px; background: #0D0D0D; font-weight: 800; font-size: 32px; text-transform: uppercase; letter-spacing: .03em; line-height: 52px; text-align: center; white-space: nowrap; }
+.fr .plus { position: relative; flex: none; }
+.fr .plus i { position: absolute; background: #B8A07E; }
+
+.fr .carte { position: absolute; background: rgba(30,30,30,.82); border: 2px solid rgba(244,241,236,.14); border-radius: 44px; overflow: hidden; }
+.fr .carte.or { border-color: #B8A07E; }
+.fr .etiq { font-family: "DM Sans", sans-serif; font-weight: 500; font-size: 28px; letter-spacing: .14em; text-transform: uppercase; color: #B8A07E; white-space: nowrap; line-height: 1; }
+.fr .puce { display: inline-flex; align-items: center; gap: 12px; padding: 14px 28px; border-radius: 999px; background: rgba(244,241,236,.12); font-family: "DM Sans", sans-serif; font-weight: 700; font-size: 32px; color: #F4F1EC; white-space: nowrap; line-height: 1; }
+.fr .puce.or { background: #B8A07E; color: #0D0D0D; }
+.fr .st { font-family: "DM Sans", sans-serif; font-weight: 700; font-size: 64px; line-height: 1.24; letter-spacing: -.015em; }
+.fr .st .w { display: inline-block; color: rgba(244,241,236,.42); }
+.fr .bande { overflow: hidden; -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 50%); mask-image: linear-gradient(180deg, transparent 0%, #000 50%); }
+.fr .bande img { display: block; width: 100%; height: 100%; object-fit: cover; opacity: .5; }
+.fr .st .w.g { color: rgba(184,160,126,.6); }
+.fr .coche { width: 46px; height: 46px; border-radius: 12px; border: 4px solid rgba(244,241,236,.5); flex: none; }
+.fr .ok { width: 64px; height: 64px; border-radius: 50%; background: #B8A07E; position: relative; flex: none; }
+.fr .ok::after { content: ""; position: absolute; left: 20px; top: 12px; width: 16px; height: 30px; border: solid #0D0D0D; border-width: 0 8px 8px 0; transform: rotate(45deg); }
+.fr .photo-r { border-radius: 44px; overflow: hidden; background: #222; }
+.fr .photo-r img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.fr .barre-fond { height: 18px; border-radius: 9px; background: rgba(244,241,236,.14); overflow: hidden; }
+.fr .barre-or { height: 100%; width: 100%; background: #B8A07E; transform-origin: left center; }
+
+        #p4-root { position: absolute; inset: 0; }
+      </style>
+      <div id="p4-root" data-composition-id="p4" data-width="1080" data-height="1920" data-duration="6.7333">
+        <div id="p4-scene" class="fr clip" data-start="0" data-duration="6.7333" data-track-index="0" style="width:1080px;height:1920px">
+<div id="p4-c0" class="a" style="inset:0">
+<div class="a st" style="left:80px;top:290px;width:920px;font-size:56px"><span id="p4-w0" class="w">La</span> <span id="p4-w1" class="w">fontaine</span> <span id="p4-w2" class="w">à</span> <span id="p4-w3" class="w">boisson</span> <span id="p4-w4" class="w">sportive :</span> <span id="p4-w5" class="w g">collagène,</span> <span id="p4-w6" class="w g">L&#8209;carnitine,</span> <span id="p4-w7" class="w g">multivitamines…</span> <span id="p4-w8" class="w">Une</span> <span id="p4-w9" class="w">boisson</span> <span id="p4-w10" class="w">toutes</span> <span id="p4-w11" class="w">les</span> <span id="p4-w12" class="w">30</span> <span id="p4-w13" class="w">minutes.</span></div>
+
+<div id="p4-t" class="a" style="left:0;width:1080px;top:1330px;display:flex;justify-content:center"><span class="puce or" style="font-size:40px;padding:20px 40px">1 boisson toutes les 30 min</span></div>
+<div id="p4-bd" class="a bande" style="left:0;top:1440px;width:1080px;height:480px"><img id="p4-bdi" src="assets/img/photo-halteres.jpg" alt="" style="object-position:50% 30%"></div>
+<div id="p4-f" class="a" style="left:150px;top:720px;width:780px"><img src="assets/img/fontaine.png" alt="" style="display:block;width:780px"></div>
+<div id="p4-s0" class="a" style="left:50px;top:760px"><span class="puce" style="font-size:44px;padding:22px 38px;background:rgba(30,30,30,.92);border:3px solid #B8A07E"><span style="width:16px;height:16px;border-radius:50%;background:#B8A07E;display:inline-block"></span>Collagène</span></div><div id="p4-s1" class="a" style="left:700px;top:740px"><span class="puce" style="font-size:44px;padding:22px 38px;background:rgba(30,30,30,.92);border:3px solid #B8A07E"><span style="width:16px;height:16px;border-radius:50%;background:#B8A07E;display:inline-block"></span>L&#8209;carnitine</span></div><div id="p4-s2" class="a" style="left:470px;top:1120px"><span class="puce" style="font-size:44px;padding:22px 38px;background:rgba(30,30,30,.92);border:3px solid #B8A07E"><span style="width:16px;height:16px;border-radius:50%;background:#B8A07E;display:inline-block"></span>Multivitamines</span></div>
+</div>
+        </div>
+      </div>
+      <script>
+        const tl = gsap.timeline({ paused: true });
+        tl.to("#p4-w0", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 0.108);
+        tl.to("#p4-w1", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 0.224);
+        tl.to("#p4-w2", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 0.688);
+        tl.to("#p4-w3", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 0.804);
+        tl.to("#p4-w4", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 1.210);
+        tl.to("#p4-w5", { color: "#B8A07E", duration: 0.08, ease: "none" }, 1.849);
+        tl.fromTo("#p4-w5", { scale: 1.16 }, { scale: 1, duration: 0.4, ease: "back.out(2)", transformOrigin: "50% 70%", immediateRender: false }, 1.849);
+        tl.to("#p4-w6", { color: "#B8A07E", duration: 0.08, ease: "none" }, 2.545);
+        tl.fromTo("#p4-w6", { scale: 1.16 }, { scale: 1, duration: 0.4, ease: "back.out(2)", transformOrigin: "50% 70%", immediateRender: false }, 2.545);
+        tl.to("#p4-w7", { color: "#B8A07E", duration: 0.08, ease: "none" }, 3.299);
+        tl.fromTo("#p4-w7", { scale: 1.16 }, { scale: 1, duration: 0.4, ease: "back.out(2)", transformOrigin: "50% 70%", immediateRender: false }, 3.299);
+        tl.to("#p4-w8", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 4.286);
+        tl.to("#p4-w9", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 4.460);
+        tl.to("#p4-w10", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 4.866);
+        tl.to("#p4-w11", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 5.214);
+        tl.to("#p4-w12", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 5.388);
+        tl.to("#p4-w13", { color: "#F4F1EC", duration: 0.08, ease: "none" }, 5.504);
+        tl.fromTo("#p4-bdi", { scale: 1.0 }, { scale: 1.08, duration: 6.733, ease: "none", transformOrigin: "50% 40%" }, 0);
+        tl.fromTo("#p4-bd", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power1.out" }, 0);
+        tl.fromTo("#p4-f", { y: 60, opacity: 0, scale: 0.9 }, { scale: 1, y: 0, x: 0, opacity: 1, rotation: 0, duration: 0.5, ease: "back.out(1.7)" }, 0.000);
+        tl.to("#p4-f", { y: -14, duration: 6.233, ease: "sine.inOut" }, 0.500);
+        tl.fromTo("#p4-s0", { scale: 0, opacity: 0, y: 0 }, { scale: 1, y: 0, x: 0, opacity: 1, rotation: 0, duration: 0.42, ease: "back.out(2.4)" }, 1.799);
+        tl.to("#p4-s0", { y: 10, duration: 4.515, ease: "sine.inOut" }, 2.219);
+        tl.fromTo("#p4-s1", { scale: 0, opacity: 0, y: 0 }, { scale: 1, y: 0, x: 0, opacity: 1, rotation: 0, duration: 0.42, ease: "back.out(2.4)" }, 2.495);
+        tl.to("#p4-s1", { y: -10, duration: 3.818, ease: "sine.inOut" }, 2.915);
+        tl.fromTo("#p4-s2", { scale: 0, opacity: 0, y: 0 }, { scale: 1, y: 0, x: 0, opacity: 1, rotation: 0, duration: 0.42, ease: "back.out(2.4)" }, 3.249);
+        tl.to("#p4-s2", { y: 10, duration: 3.064, ease: "sine.inOut" }, 3.669);
+        tl.fromTo("#p4-t", { y: 30, opacity: 0, scale: 1 }, { scale: 1, y: 0, x: 0, opacity: 1, rotation: 0, duration: 0.4, ease: "back.out(1.7)" }, 4.236);
+
+        window.__timelines["p4"] = tl;
+      </script>
+    </template>
+  </body>
+</html>

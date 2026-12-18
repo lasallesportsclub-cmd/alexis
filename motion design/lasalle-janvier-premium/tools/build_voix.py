@@ -9,7 +9,8 @@ informations réelles (horaires, parking, prix, services), jamais de donnée d'a
 Le minutage vient de la voix : tools/son_voix.py écrit _communs/minutage_<vidéo>.json (une scène par réplique, la coupe
 tombe 0,12 s avant la voix) ; ce script en tire les scènes, le défilement des sous-titres et l'arrivée des cartes.
 
-Usage : python3 tools/son_voix.py janvier ; python3 tools/son_voix.py premium ; python3 tools/build_voix.py
+Usage : python3 tools/son_voix.py janvier ; python3 tools/son_voix.py premium ; python3 tools/build_voix.py [versions…]
+        (avec des versions, par ex. « nika algenib » : un projet par vidéo et par voix, reel-voix-<vidéo>-<version>)
 Projets : reel-voix-janvier/, reel-voix-premium/ (assets recopiés, ignorés par git).
 """
 import json
@@ -489,8 +490,9 @@ def index(cle, mt):
 """
 
 
-def projet(cle):
-    nom = PROJETS[cle]
+def projet(cle, version=""):
+    nom = PROJETS[cle] + (f"-{version}" if version else "")
+    suffixe = f"_{version}" if version else ""
     p = os.path.join(RACINE, nom)
     for d in ("assets/fonts", "assets/vendor", "assets/img", "assets/video", "assets/audio", "compositions"):
         os.makedirs(os.path.join(p, d), exist_ok=True)
@@ -501,7 +503,7 @@ def projet(cle):
         dossier = os.path.join(RACINE, "_communs", sous)
         for f in os.listdir(dossier):
             shutil.copy2(os.path.join(dossier, f), os.path.join(p, "assets", sous, f))
-    shutil.copy2(os.path.join(RACINE, "_communs", f"mix_{cle}.wav"), os.path.join(p, "assets", "audio", "mix.wav"))
+    shutil.copy2(os.path.join(RACINE, "_communs", f"mix_{cle}{suffixe}.wav"), os.path.join(p, "assets", "audio", "mix.wav"))
     b.ecrire(os.path.join(p, "hyperframes.json"), open(os.path.join(RACINE, "story-916-janvier", "hyperframes.json"), encoding="utf-8").read())
     b.ecrire(os.path.join(p, "package.json"), f"""{{
   "name": "lasalle-janvier-premium-{nom}",
@@ -519,11 +521,14 @@ def projet(cle):
 
 
 def main():
+    versions = [a for a in sys.argv[1:] if not a.startswith("-")] or [""]
     for cle in SCRIPTS:
-        mt = json.load(open(os.path.join(RACINE, "_communs", f"minutage_{cle}.json"), encoding="utf-8"))
+      for version in versions:
+        suffixe = f"_{version}" if version else ""
+        mt = json.load(open(os.path.join(RACINE, "_communs", f"minutage_{cle}{suffixe}.json"), encoding="utf-8"))
         for s in mt["scenes"]:       # bornes calées sur les images, au dix-millième près, sans chevauchement
             s["debut"], s["fin"] = round(round(s["debut"] * FPS) / FPS, 4), round(round(s["fin"] * FPS) / FPS, 4)
-        p = projet(cle)
+        p = projet(cle, version)
         for f in os.listdir(os.path.join(p, "compositions")):
             os.remove(os.path.join(p, "compositions", f))
         b.ecrire(os.path.join(p, "index.html"), index(cle, mt))
