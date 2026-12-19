@@ -149,9 +149,10 @@ def composition(cid, duree, corps, script, chrono=True):
 
 # ---------------------------------------------------------------- sous-titres qui surgissent au fil de la voix
 # Demandes du 18/12/2026 : plus de phrase affichée d'un coup, et « plus d'impact et de punch » (un premier essai, un
-# texte qui s'écrivait en glissant, était « très lisse »). Chaque mot surgit avec un rebond au moment où la voix le dit,
-# en grandes capitales Barlow Condensed (la police choc de la charte) ; les mots-clés claquent dans un pavé or et donnent
-# un petit coup de zoom à tout l'écran. La place de chaque mot est fixée d'avance : la mise en page ne bouge pas.
+# texte qui s'écrivait en glissant, était « très lisse »). Chaque mot apparaît au moment où la voix le dit, en grandes
+# capitales Barlow Condensed (la police choc de la charte) ; les mots-clés sont dans un pavé or, et quelques-uns seulement
+# (IMPACTS) claquent avec un petit coup de zoom à tout l'écran. La place de chaque mot est fixée d'avance : la mise
+# en page ne bouge pas.
 HAUT_ST, LARG_ST, LH_ST = 290, 920, 1.05
 # bas à ne pas dépasser pour le sous-titre, selon le visuel de la scène (haut de sa première carte) ; on garde 25 px d'air
 BAS_ST = {"calendrier": 610, "stop": 610, "horloge": 595, "parking": 600, "analyse": 575, "offre": 580, "bilan": 562,
@@ -188,6 +189,14 @@ def taille_st(texte, ors, bas):
     return 58
 
 
+# 19/12/2026 : « je veux pas forcément que tous les textes apparaissent sous forme d'impact, c'était juste quelques-uns
+# afin de dynamiser le contenu ». Seuls ces mots claquent (pavé or qui tombe, coup de zoom, coup sourd) ; les autres
+# mots, pavés or compris, apparaissent en douceur au moment où la voix les dit. Environ un impact toutes les deux scènes.
+IMPACTS = {"j1": ["janvier,"], "j2": ["Stop."], "j4": ["200"], "j6": ["offertes."],
+           "p1": ["2"], "p2": ["Premium."], "p6": ["engagement"], "p7": ["offertes."]}
+DOUX = "{ opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.22, ease: \"power2.out\" }"
+
+
 def coup_de_zoom(cid, t, force=1.045):
     return (f'        tl.fromTo("#{cid}-c0", {{ scale: {force} }}, {{ scale: 1, duration: 0.32, ease: "power2.out", '
             f'transformOrigin: "50% 40%", immediateRender: false }}, {t:.3f});\n')
@@ -204,11 +213,13 @@ def sous_titres(cid, texte, ors, t0, d, carte):
             coeur, ponct = re.match(r"^(.*?)([,.…?:;»\u00a0]*)$", w).groups()
             html_.append(f'<span id="{cid}-w{i}" class="w g"><span class="pill">{coeur}</span>'
                          + (f'<span>{ponct}</span>' if ponct else "") + '</span>')
+        else:
+            html_.append(f'<span id="{cid}-w{i}" class="w">{w}</span>')
+        if w in IMPACTS.get(cid, []):
             js.append(f'        tl.fromTo("#{cid}-w{i}", {{ opacity: 0, scale: 2.1, rotation: -7 }}, {{ opacity: 1, scale: 1, rotation: 0, duration: 0.34, ease: "power4.out", transformOrigin: "50% 60%" }}, {t:.3f});\n')
             js.append(coup_de_zoom(cid, t + 0.05))
         else:
-            html_.append(f'<span id="{cid}-w{i}" class="w">{w}</span>')
-            js.append(f'        tl.fromTo("#{cid}-w{i}", {{ opacity: 0, scale: 0.35, y: 36 }}, {{ opacity: 1, scale: 1, y: 0, duration: 0.26, ease: "back.out(2.8)", transformOrigin: "50% 85%" }}, {t:.3f});\n')
+            js.append(f'        tl.fromTo("#{cid}-w{i}", {DOUX}, {t:.3f});\n')
     taille = taille_st(texte, ors, BAS_ST[carte] - 25)
     return (f'<div class="a st" style="left:80px;top:{HAUT_ST}px;width:{LARG_ST}px;font-size:{taille}px">{" ".join(html_)}</div>',
             "".join(js))
@@ -217,7 +228,7 @@ def sous_titres(cid, texte, ors, t0, d, carte):
 def frappes(cid, t0, d):
     """Instants (dans la scène) où un mot-clé claque : un coup sourd dans le mixage (tools/son_voix.py)."""
     spec = next(x for liste in SCRIPTS.values() for x in liste if x["id"] == cid)
-    return [mot_t(spec["st"], w, t0, d) for w in poids_mots(spec["st"])[0] if w in spec["or"]]
+    return [mot_t(spec["st"], w, t0, d) for w in poids_mots(spec["st"])[0] if w in IMPACTS.get(cid, [])]
 
 
 def poids_mots(texte):
@@ -246,7 +257,7 @@ def dit(cid, mot, t0, d, avance=0.05):
     return max(0.0, mot_t(st, cible, t0, d) - avance)
 
 
-def montre(sel, t, d=0.36, de="scale: 0.55, y: 30, opacity: 0", ease="back.out(2.6)", stagger=0.0):
+def montre(sel, t, d=0.35, de="y: 24, opacity: 0", ease="power3.out", stagger=0.0):
     """Fait arriver un élément d'une carte (caché jusque-là) : les cartes se remplissent au fil de la voix."""
     s = f", stagger: {stagger}" if stagger else ""
     return (f'        tl.fromTo("{sel}", {{ {de} }}, {{ y: 0, x: 0, scale: 1, opacity: 1, duration: {d}, ease: "{ease}"{s} }}, '
@@ -269,7 +280,7 @@ def secousse(sel, t):
     return f'        tl.fromTo("{sel}", {{ x: 0 }}, {{ x: -12, duration: 0.045, repeat: 5, yoyo: true, ease: "none", immediateRender: false }}, {t:.3f});\n'
 
 
-def entree(sel, t, d=0.45, de="scale: 0.6, y: 140, opacity: 0", ease="back.out(2.3)"):
+def entree(sel, t, d=0.5, de="scale: 0.8, y: 90, opacity: 0", ease="back.out(1.7)"):
     return (f'        tl.fromTo("{sel}", {{ {de} }}, {{ scale: 1, y: 0, x: 0, opacity: 1, rotation: 0, duration: {d}, '
             f'ease: "{ease}" }}, {t:.3f});\n')
 
@@ -358,8 +369,7 @@ def visuel(carte, cid, D, t0, d, premiere):
         t6, t23 = dit(cid, "6", t0, d, 0.0), dit(cid, "23", t0, d, 0.0)
         j = (e(f"#{cid}-ph") + entree(f"#{cid}-h", 0.2) + flotte(f"#{cid}-h", 0.7, D - 0.7)
              + f'        tl.fromTo("#{cid}-phi", {{ scale: 1 }}, {{ scale: 1.08, duration: {D:.3f}, ease: "none" }}, 0);\n'
-             + claque(f"#{cid}-hr", t_ouv) + rebond(f"#{cid}-a", t6 + 0.15) + rebond(f"#{cid}-b", t23 + 0.15)
-             + montre(f"#{cid}-7j", dit(cid, "jours,", t0, d), 0.4, "scale: 0, opacity: 0", "back.out(2.4)")
+             + montre(f"#{cid}-hr", t_ouv) + montre(f"#{cid}-7j", dit(cid, "jours,", t0, d))
              + compteur(cid, f"{cid}-a", 0, 6, t_ouv, max(0.4, t6 + 0.15 - t_ouv), "heure")
              + compteur(cid, f"{cid}-b", 0, 23, t_ouv + 0.1, max(0.5, t23 + 0.15 - t_ouv - 0.1), "heure"))
         return h, j
@@ -400,7 +410,7 @@ def visuel(carte, cid, D, t0, d, premiere):
         t_off = dit(cid, "offertes.", t0, d)
         j = (bande_js(cid, D) + e(f"#{cid}-offre") + flotte(f"#{cid}-offre", 0.5, D - 0.5, -10)
              + montre(f"#{cid}-or1", dit(cid, "janvier,", t0, d))
-             + claque(f"#{cid}-or2", dit(cid, "4", t0, d))
+             + montre(f"#{cid}-or2", dit(cid, "4", t0, d))
              + f'        tl.fromTo("#{cid}-off", {{ scale: 2.2, opacity: 0 }}, {{ scale: 1, opacity: 1, duration: 0.36, ease: "power4.out", transformOrigin: "left center" }}, {t_off:.3f});\n'
              + secousse(f"#{cid}-offre", t_off + 0.12)
              + montre(f"#{cid}-oq", t_off + 0.4))
@@ -445,7 +455,7 @@ def visuel(carte, cid, D, t0, d, premiere):
              + f'        tl.fromTo("#{cid}-mention", {{ clipPath: "inset(100% 0% 0% 0%)" }}, {{ clipPath: "inset(0% 0% 0% 0%)", duration: 0.5, ease: "power2.out" }}, {t_cta + 0.3:.3f});\n')
         for k in range(len(options)):
             t = dit(cid, mots_opts[k], t0, d, 0.1)
-            j += (montre(f"#{cid}-o{k}", t, 0.36, "scale: 0.5, opacity: 0", "back.out(2.8)")
+            j += (montre(f"#{cid}-o{k}", t)
                   + f'        tl.to("#{cid}-o{k}", {{ borderColor: "#B8A07E", duration: 0.12 }}, {t + 0.1:.3f});\n'
                   f'        tl.to("#{cid}-o{k}", {{ borderColor: "rgba(244,241,236,0.2)", duration: 0.25 }}, {t + 0.75:.3f});\n')
         return h, j
@@ -532,8 +542,7 @@ def visuel(carte, cid, D, t0, d, premiere):
         t3d, t_comp, t_scan = dit(cid, "3D,", t0, d), dit(cid, "composition", t0, d), dit(cid, "scan", t0, d)
         j = (e(f"#{cid}-m", de="x: 80, opacity: 0, scale: 1, y: 0") + entree(f"#{cid}-c", 0.2)
              + flotte(f"#{cid}-m", 0.5, D - 0.5, -16)
-             + montre(f"#{cid}-sv", t3d, 0.4, "scale: 0.6, opacity: 0", "back.out(2)")
-             + montre(f"#{cid}-cc", t_comp) + montre(f"#{cid}-sc", t_scan, 0.4, "scale: 0.8, opacity: 0", "back.out(2)")
+             + montre(f"#{cid}-sv", t3d) + montre(f"#{cid}-cc", t_comp) + montre(f"#{cid}-sc", t_scan)
              + f'        tl.to("#{cid}-r", {{ attr: {{ "stroke-dashoffset": 0 }}, duration: {max(0.6, t_scan - t3d):.3f}, ease: "power1.inOut" }}, {t3d + 0.1:.3f});\n')
         return h, j
     if carte == "engagement":
@@ -548,7 +557,7 @@ def visuel(carte, cid, D, t0, d, premiere):
 </div>"""
         t_opt = dit(cid, "l’option.", t0, d)
         j = (bande_js(cid, D) + e(f"#{cid}-c") + flotte(f"#{cid}-c", 0.5, D - 0.5, -10)
-             + claque(f"#{cid}-se", dit(cid, "sans", t0, d)) + claque(f"#{cid}-so", t_opt) + montre(f"#{cid}-re", t_opt + 0.45)
+             + claque(f"#{cid}-se", dit(cid, "sans", t0, d)) + montre(f"#{cid}-so", t_opt) + montre(f"#{cid}-re", t_opt + 0.45)
              + f'        tl.to("#{cid}-sw", {{ backgroundColor: "#B8A07E", duration: 0.2 }}, 0.45);\n'
              + f'        tl.to("#{cid}-k", {{ x: 76, backgroundColor: "#0D0D0D", duration: 0.3, ease: "back.out(2)" }}, 0.45);\n')
         return h, j
@@ -567,7 +576,7 @@ def scene(cle, k, mt):
     flash = ""
     if k:   # chaque coupe : un éclair blanc cassé très bref
         corps += f'\n<div id="{cid}-fl" class="a" style="inset:0;background:#F4F1EC;opacity:0"></div>'
-        flash = f'        tl.fromTo("#{cid}-fl", {{ opacity: 0.16 }}, {{ opacity: 0, duration: 0.2, ease: "power2.out" }}, 0);\n'
+        flash = f'        tl.fromTo("#{cid}-fl", {{ opacity: 0.12 }}, {{ opacity: 0, duration: 0.2, ease: "power2.out" }}, 0);\n'
     return composition(cid, D, corps, st_js + v_js + flash, chrono=spec["carte"] != "posing")
 
 
